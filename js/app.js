@@ -129,7 +129,7 @@ function save(){try{localStorage.setItem(STORE,JSON.stringify(state));message("s
 function networkOf(p){return p.type==="personal"?"Personal":p.network||"Fonepay";}
 function matchingProfiles(){return state.profiles.filter(p=>networkOf(p)===selectedNetwork);}
 function current(){return matchingProfiles().find(p=>p.id===state.active);}
-function showView(next){if(next!=="settings")stopScanner();if(next!=="reader"&&typeof stopReaderCam==="function")stopReaderCam();view=next;for(const [key,id,nav] of [["settings","settingsPanel","navSettings"],["generate","generatePanel","navGenerate"],["reader","readerPanel","navReader"],["history","historyPanel","navHistory"]]){$(id).hidden=next!==key;$(nav).setAttribute("aria-current",next===key?"page":"false");}}
+function showView(next){if(next!=="settings")stopScanner();if(next!=="reader"&&typeof stopReaderCam==="function")stopReaderCam();view=next;for(const [key,id,nav] of [["settings","settingsPanel","navSettings"],["generate","generatePanel","navGenerate"],["reader","readerPanel","navReader"],["history","historyPanel","navHistory"]]){const panel=$(id),btn=$(nav); if(panel) panel.hidden=next!==key; if(btn) btn.setAttribute("aria-current",next===key?"page":"false");}}
 function updateNetworkUI(){
  const sel=$("networkSelect"); if(sel) sel.value=selectedNetwork;
  const b=$("business"),n=$("nepalpay"),p=$("personal");
@@ -161,7 +161,11 @@ const networkSel=$("networkSelect");
 if(networkSel){networkSel.addEventListener("change",()=>selectNetwork(networkSel.value));}
 const bBtn=$("business"),nBtn=$("nepalpay"),pBtn=$("personal");
 if(bBtn&&nBtn&&pBtn){bBtn.addEventListener("click",()=>selectNetwork("Fonepay"));nBtn.addEventListener("click",()=>selectNetwork("NepalPay"));pBtn.addEventListener("click",()=>selectNetwork("Personal"));}
-$("navGenerate").addEventListener("click",()=>showView("generate"));$("navSettings").addEventListener("click",()=>showView("settings"));$("navReader").addEventListener("click",()=>showView("reader"));$("navHistory").addEventListener("click",()=>showView("history"));
+const ng=$("navGenerate"),ns=$("navSettings"),nr=$("navReader"),nh=$("navHistory");
+if(ng) ng.addEventListener("click",()=>showView("generate"));
+if(ns) ns.addEventListener("click",()=>showView("settings"));
+if(nr) nr.addEventListener("click",()=>showView("reader"));
+if(nh) nh.addEventListener("click",()=>showView("history"));
 $("bankName").addEventListener("change",updateBank);
 for(const id of ["name","merchantId","terminalId","mcc","city","accountNumber","bankCode","accountType"])$(id).addEventListener("input",()=>{$("permission").checked=false;});
 function stopScanner(){

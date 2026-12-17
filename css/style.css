@@ -30,7 +30,7 @@ input,textarea,select{width:100%;border:1px solid #b9d0c8;border-radius:10px;pad
 .nav button:hover{background:#edf7f4;color:#0c6255}
 .nav button[aria-current=page]{color:#087d68;background:white;border-bottom-color:#087d68}
 .activebar{display:flex;align-items:center;gap:12px;margin:16px 0 0;color:#526c67;font-size:13px}
-.activebar label{margin:0;white-space:nowrap}.activebar select{flex:1}
+.activebar label{margin:0;white-space:nowrap}.activebar select{flex:1;min-width:0}
 main{max-width:1020px;grid-template-columns:1fr;padding-top:18px}.panel{max-width:100%}
 #generatePanel .preview{min-height:310px}
 #generatePanel .generator-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
@@ -67,8 +67,9 @@ main{max-width:1020px;grid-template-columns:1fr;padding-top:18px}.panel{max-widt
 @media(max-width:650px){
   .site-nav{padding:12px 14px;gap:10px}
   .site-nav .brand{font-size:17px}
-  .site-nav-links{width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:2px;-webkit-overflow-scrolling:touch}
-  .site-nav-links a{white-space:nowrap;padding:8px 12px;font-size:13px}
+  .site-nav-links{width:100%;flex-wrap:wrap;gap:6px}
+  .site-nav-links a{padding:8px 10px;font-size:13px}
+  .nav-settings{margin-left:auto}
   .page-content{padding:18px 14px 32px}
   .site-footer{padding:18px 14px}
   .footer-inner{flex-direction:column;align-items:flex-start}
@@ -76,7 +77,8 @@ main{max-width:1020px;grid-template-columns:1fr;padding-top:18px}.panel{max-widt
   .network-choices{grid-template-columns:1fr}
   .nav{overflow-x:auto;flex-wrap:nowrap;-webkit-overflow-scrolling:touch}
   .nav button{white-space:nowrap;flex:0 0 auto}
-  .activebar{align-items:stretch;flex-direction:column;gap:6px}
+  .activebar{flex-direction:row;align-items:center;gap:8px;flex-wrap:wrap}
+  .activebar select{flex:1;min-width:140px}
   #generatePanel .generator-grid{grid-template-columns:1fr;gap:16px}
   .actions{flex-direction:column}
   .actions .btn,.actions button{width:100%}
@@ -92,11 +94,14 @@ main{max-width:1020px;grid-template-columns:1fr;padding-top:18px}.panel{max-widt
 }
 /* Settings dropdown in top nav */
 .nav-settings{position:relative}
-.settings-btn{background:transparent;border:1px solid #2d5e59;color:#e7f6f1;border-radius:10px;padding:8px 10px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
-.settings-btn:hover{background:#1f4f4a;color:#fff}
+.settings-btn{background:#fff;border:1px solid #cfdeda;color:#1a4a43;border-radius:10px;padding:8px 10px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.settings-btn:hover{background:#edf7f4;color:#0c6255}
+header .settings-btn,.site-nav .settings-btn{background:transparent;border:1px solid #2d5e59;color:#e7f6f1}
+header .settings-btn:hover,.site-nav .settings-btn:hover{background:#1f4f4a;color:#fff}
 .settings-btn:focus-visible{outline:2px solid #7fd7bf;outline-offset:2px}
 .settings-menu{position:absolute;right:0;top:calc(100% + 8px);background:#fff;border:1px solid #d6e6e1;border-radius:12px;box-shadow:0 10px 24px rgba(16,40,36,.12);min-width:190px;padding:6px;display:none;z-index:30}
 .settings-menu.open{display:block}
 .settings-menu a{display:block;padding:10px 12px;border-radius:8px;color:#18443d;text-decoration:none;font-weight:600;font-size:14px}
 .settings-menu a:hover{background:#edf7f4;color:#0c6255}
 @media(max-width:650px){.settings-menu{right:0;left:auto}}
+.header-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
