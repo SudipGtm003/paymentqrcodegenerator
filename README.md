@@ -1,5 +1,5 @@
 ﻿# Pay Profile
-# Amount Locked QR Generator and Reader for Nepal
+# Amount Locked QR Generator.
 Pay Profile is a simple local web app for Nepal payment QR generation and QR reading.
 
 ## Features
