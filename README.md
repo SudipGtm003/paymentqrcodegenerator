@@ -1,9 +1,9 @@
 ﻿# Pay Profile
-
+# Amount Locked QR Generator and Reader for Nepal
 Pay Profile is a simple local web app for Nepal payment QR generation and QR reading.
 
 ## Features
-- Generate QR for Fonepay (business), NepalPay (business), and personal bank accounts (supported banks)
+- Generate QR for Fonepay (business), NepalPay (business), and personal bank accounts (supported banks) With amount locked qr 
 - QR Reader / Inspector to scan, upload, or paste QR text and view merchant details
 - Save account details locally on the device/browser
 - View local QR generation history
