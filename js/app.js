@@ -271,5 +271,7 @@ $("readerCam").addEventListener("click",async()=>{if(readerBusy)return;readerBus
 $("readerCamStop").addEventListener("click",()=>{stopReaderCam();$("readerMsg").textContent="";$("readerMsg").className="status";});
 $("readerFile").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;stopReaderCam();$("readerOut").textContent="";$("readerMsg").textContent="Readingâ€¦";$("readerMsg").className="status";const img=new Image(),url=URL.createObjectURL(f);img.onerror=()=>{$("readerMsg").textContent="That file could not be opened. Choose a JPG or PNG.";$("readerMsg").className="status error";};img.onload=()=>{URL.revokeObjectURL(url);const c=document.createElement("canvas"),g=c.getContext("2d",{willReadFrequently:true});for(const max of [1600,1000,700,2400]){const k=Math.min(1,max/Math.max(img.width,img.height));c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);g.drawImage(img,0,0,c.width,c.height);const q=window.jsQR&&jsQR(g.getImageData(0,0,c.width,c.height).data,c.width,c.height);if(q){$("readerRaw").value=q.data;readerShow(q.data);return;}}$("readerMsg").textContent="No QR code could be read. Crop closer to the QR and try again.";$("readerMsg").className="status error";};img.src=url;e.target.value="";});
 
-showView(current()?"generate":"settings");
+const startView={reader:"reader",generate:"generate",history:"history",settings:"settings"}[location.hash.replace("#","")]||(current()?"generate":"settings");
+showView(startView);
+window.addEventListener("hashchange",()=>{const v={reader:"reader",generate:"generate",history:"history",settings:"settings"}[location.hash.replace("#","")]; if(v) showView(v);});
 })();

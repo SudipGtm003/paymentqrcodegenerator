@@ -1,5 +1,5 @@
 ﻿:root{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#132e33;background:#f0f5f4;color-scheme:light}
-*{box-sizing:border-box}body{margin:0;min-height:100vh}button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}a{color:#096c65}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh}button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}a{color:#096c65}
 header{background:#123f3c;color:#fff;padding:32px max(24px,calc((100vw - 1130px)/2));display:flex;justify-content:space-between;align-items:center;gap:16px}h1{font-size:29px;margin:0;letter-spacing:-.8px}header p{color:#c6e0d9;margin:8px 0 0;font-size:14px}.offline{font-size:12px;background:#285a54;padding:8px 12px;border-radius:20px;white-space:nowrap}
 main{max-width:1180px;margin:auto;padding:28px 24px 40px;display:grid;grid-template-columns:minmax(300px,440px) minmax(300px,1fr);gap:24px}
 .panel{background:white;border:1px solid #dce8e4;border-radius:18px;padding:25px;box-shadow:0 5px 18px #16413a08;min-width:0}
@@ -23,7 +23,8 @@ input,textarea,select{width:100%;border:1px solid #b9d0c8;border-radius:10px;pad
 .network-choices button span{display:block;font-size:12px;font-weight:500;color:#526c67;margin-top:4px}
 .network-choices button[aria-pressed=true]{background:#e5f7ef;border-color:#14836e;box-shadow:0 0 0 1px #14836e}
 .nav{display:flex;gap:6px;border-bottom:1px solid #d1e0db;flex-wrap:wrap}
-.nav button{border:0;border-radius:10px 10px 0 0;background:transparent;color:#42665d;font-weight:700;padding:12px 16px;border-bottom:3px solid transparent}
+.nav button{border:0;border-radius:10px 10px 0 0;background:transparent;color:#42665d;font-weight:700;padding:12px 16px;border-bottom:3px solid transparent;transition:background .15s ease,color .15s ease}
+.nav button:hover{background:#edf7f4;color:#0c6255}
 .nav button[aria-current=page]{color:#087d68;background:white;border-bottom-color:#087d68}
 .activebar{display:flex;align-items:center;gap:12px;margin:16px 0 0;color:#526c67;font-size:13px}
 .activebar label{margin:0;white-space:nowrap}.activebar select{flex:1}
@@ -33,11 +34,12 @@ main{max-width:1020px;grid-template-columns:1fr;padding-top:18px}.panel{max-widt
 #generatePanel .preview{margin-top:0}#generatePanel .notice{margin-top:0}
 @media(max-width:650px){.shell{padding:16px 14px 0}.network-choices{gap:7px}.network-choices button{padding:10px 8px;font-size:14px}.network-choices button span{font-size:11px}.nav button{padding:10px 12px;font-size:13px}#generatePanel .generator-grid{grid-template-columns:1fr;gap:16px}.activebar{align-items:stretch;flex-direction:column;gap:5px}}
 /* Site top navigation */
-.site-nav{background:#0f3633;color:#fff;padding:14px max(24px,calc((100vw - 1130px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.site-nav{position:sticky;top:0;z-index:20;background:#0f3633;color:#fff;padding:14px max(24px,calc((100vw - 1130px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;box-shadow:0 2px 10px rgba(0,0,0,.08)}
 .site-nav .brand{color:#fff;text-decoration:none;font-weight:800;font-size:18px;letter-spacing:-.3px}
 .site-nav-links{display:flex;gap:6px;flex-wrap:wrap}
-.site-nav-links a{color:#cfe7e1;text-decoration:none;padding:9px 14px;border-radius:8px;font-weight:700;font-size:14px}
+.site-nav-links a{color:#cfe7e1;text-decoration:none;padding:9px 14px;border-radius:8px;font-weight:700;font-size:14px;transition:background .15s ease,color .15s ease}
 .site-nav-links a:hover{background:#1f4f4a;color:#fff}
+.site-nav-links a:focus-visible,.nav button:focus-visible,.btn:focus-visible,.choice button:focus-visible,.network-choices button:focus-visible{outline:2px solid #7fd7bf;outline-offset:2px}
 .site-nav-links a[aria-current="page"]{background:#e7f6f1;color:#0c5f57}
 .page-content{display:block;max-width:1020px;margin:0 auto;padding:28px 24px 40px}
 .info-card{background:#fff;border:1px solid #dce8e4;border-radius:18px;padding:28px;box-shadow:0 5px 18px #16413a08}
