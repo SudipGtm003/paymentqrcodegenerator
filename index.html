@@ -1,0 +1,99 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Pay Profile - Home</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav class="site-nav" aria-label="Primary navigation">
+  <a class="brand" href="index.html">Pay Profile</a>
+  <div class="site-nav-links">
+    <a href="index.html" aria-current="page">Home</a>
+    <a href="about.html">About</a>
+    <a href="services.html">Services</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</nav>
+<header><div><h1>Pay Profile</h1><p>Business & Personal QR generator</p></div><div class="offline">Local device only</div></header>
+<div class="shell">
+<p class="network-title">Choose payment network</p>
+<div class="network-choices" aria-label="Payment network">
+<button type="button" id="business" aria-pressed="true">Fonepay<span>Business QR</span></button>
+<button type="button" id="nepalpay" aria-pressed="false">NepalPay<span>Business QR</span></button>
+<button type="button" id="personal" aria-pressed="false">Personal<span>Bank account</span></button>
+</div>
+<nav class="nav" aria-label="Main navigation"><button type="button" id="navGenerate">Generate QR</button><button type="button" id="navSettings" aria-current="page">Account settings</button><button type="button" id="navReader">QR Reader</button><button type="button" id="navHistory">History</button></nav>
+<div class="activebar"><label for="profiles">Saved account</label><select id="profiles"><option value="">No accounts saved</option></select></div>
+</div>
+<main>
+<section class="panel" id="settingsPanel">
+<h2 id="settingsTitle">Fonepay account settings</h2><p class="muted">Scan an original business QR to auto-fill its details or enter verified Fonepay details manually.</p>
+<form id="profileForm" novalidate>
+<label id="nameLabel" for="name">Business name</label><input id="name" maxlength="70" placeholder="e.g. My Store">
+<div id="businessFields">
+<div class="recipient" style="margin-top:16px">
+<strong id="scanHeading">Scan original Fonepay QR</strong>
+<p class="muted" style="margin-top:5px">Upload a QR photo or scan the QR using your camera. All processing is local.</p>
+<label for="qrPhoto">Upload QR image</label><input id="qrPhoto" type="file" accept="image/*">
+<div class="actions"><button class="btn secondary" id="startCamera" type="button">Open camera</button><button class="btn secondary" id="stopCamera" type="button" disabled>Stop camera</button></div>
+<video id="cameraPreview" playsinline muted hidden style="width:100%;border-radius:10px;margin-top:10px" aria-label="QR scanner camera"></video>
+<label for="qrRaw">Or paste decoded QR text</label><textarea id="qrRaw" maxlength="4096" placeholder="Paste raw QR data from a trusted QR reader"></textarea>
+<div class="actions"><button class="btn secondary" id="parseQR" type="button">Extract QR details</button><button class="btn secondary" id="clearSource" type="button">Use manual entry</button></div>
+<p id="scanStatus" class="status" role="status">Photo decoding works offline with the bundled QR reader. Camera requires permission.</p>
+</div>
+<div id="readDetails" hidden class="notice" style="white-space:pre-wrap;overflow-wrap:anywhere"></div><label for="network">Payment network</label><input id="network" value="Fonepay" readonly><label for="merchantId">Merchant payment identifier</label><input id="merchantId" maxlength="40" placeholder="16 digits or imported NepalPay ID">
+<p class="muted">Use the actual registered QR payment identifier, not a settlement bank account number.</p>
+<label for="terminalId">Registered terminal ID</label><input id="terminalId" inputmode="numeric" maxlength="25" placeholder="Registered terminal ID or label">
+<label for="mcc">Merchant category code (MCC)</label><input id="mcc" inputmode="numeric" maxlength="4" placeholder="4 digits">
+<label for="city">Business city / location</label><input id="city" maxlength="15" placeholder="Registered location">
+</div>
+<div id="personalFields" hidden>
+<label for="accountNumber">Bank account number</label><input id="accountNumber" inputmode="numeric" maxlength="30" placeholder="Enter exact account number">
+<label for="bankName">Bank</label><select id="bankName"><option value="global">Global IME Bank</option><option value="sanima">Sanima Bank</option></select>
+<label for="bankCode">Bank QR code identifier</label><input id="bankCode" maxlength="11" value="GLBBNPKA" readonly>
+<p class="muted">The bank identifier is taken from the genuine QR samples.</p>
+<div id="accountTypeFields" hidden><label for="accountType">Account type / product name</label><input id="accountType" maxlength="70" placeholder="Exact account type, e.g. SANIMA SULAV SAVINGS"></div>
+</div>
+<div class="notice" id="setupNotice">Import a verified static business QR. Dynamic QR codes are read-only.</div>
+<label class="confirm"><input id="permission" type="checkbox"><span>I own or am authorized to use this account and have verified the entered payment identifiers.</span></label>
+<button class="btn wide" type="submit">Save account</button>
+<p id="setupStatus" class="status" role="status">Enter your account details.</p>
+</form>
+<div class="section"><h2>Manage selected account</h2><p class="muted">Details are stored locally in plain browser storage â€” use only on a trusted device.</p>
+<div class="actions"><button class="btn secondary" type="button" id="edit" disabled>Edit</button><button class="btn danger" type="button" id="remove" disabled>Delete</button></div>
+<p id="storageStatus" class="status"></p></div>
+</section>
+<section class="panel" id="generatePanel" hidden>
+<h2>Generate QR</h2><p class="muted" id="activeRecipient">Choose a saved account.</p>
+<div class="generator-grid"><div><div class="notice" id="compatibility">Payment compatibility depends on account type and payment app. Generated QR history is not payment confirmation.</div>
+<form id="paymentForm" novalidate>
+<label id="amountLabel" for="amount">Amount (NPR)</label><input id="amount" inputmode="decimal" placeholder="0.00">
+<label id="remarksLabel" for="remarks">Remarks</label><input id="remarks" maxlength="25" placeholder="e.g. bag"><p class="small" style="margin-top:6px">1â€“25 English letters, digits, spaces or hyphens.</p>
+<button class="btn wide" type="submit" id="generate" disabled>Generate QR</button>
+</form></div>
+<div><div class="preview"><p class="small" id="qrRecipient">No account selected</p><div class="big" id="amountPreview">NPR â€”</div><p class="muted" id="remarksPreview"></p><canvas id="qrCanvas" hidden aria-label="Locally generated QR"></canvas><p class="small" id="billPreview"></p><p class="status" role="status" id="paymentStatus">Save an account to begin.</p></div>
+<div class="actions"><button class="btn secondary" type="button" id="download" disabled>Download QR PNG</button></div></div></div></section>
+<section class="panel" id="readerPanel" hidden>
+<h2>QR Reader</h2><p class="muted">Read a Fonepay or NepalPay merchant QR before you pay. Your image stays on this device.</p>
+<label for="readerFile" class="btn secondary" style="display:inline-block;margin-top:16px">Choose QR photo or screenshot</label>
+<input id="readerFile" type="file" accept="image/*" hidden>
+<div class="actions" style="margin-top:10px"><button class="btn secondary" id="readerCam" type="button">Scan with camera</button><button class="btn secondary" id="readerCamStop" type="button" hidden>Stop camera</button></div>
+<video id="readerVid" playsinline muted hidden style="width:100%;max-width:420px;border-radius:12px;margin-top:12px;border:1px solid #dce8e4" aria-label="QR reader camera"></video>
+<p id="readerMsg" class="status" role="status" style="margin-top:12px"></p>
+<div id="readerOut" style="margin-top:12px"></div>
+<details style="margin-top:16px"><summary style="cursor:pointer;font-weight:700;color:#0c6255">Paste QR text instead</summary>
+<div style="margin-top:10px"><textarea id="readerRaw" aria-label="QR text" placeholder="000201..." maxlength="4096"></textarea>
+<div class="actions"><button class="btn secondary" id="readerGo" type="button">Read text</button></div></div></details>
+<p class="small" style="margin-top:16px">The QR shows what it was generated with. It does not prove legal registration, and it has no PAN. Confirm ownership with the acquiring bank or payment network.</p>
+</section>
+<section class="panel" id="historyPanel" hidden><h2>Generation history</h2><p class="muted">Local QR records, not confirmed payments.</p><div id="history"><p class="empty">No QR generated.</p></div>
+</section>
+</main>
+<script src="js/jsqr.js"></script>
+<script src="js/qrcode.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
