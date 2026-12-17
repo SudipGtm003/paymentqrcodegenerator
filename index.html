@@ -21,43 +21,43 @@
 <div class="shell">
 <div class="network-setting">
   <label class="network-title" for="networkSelect">Payment network</label>
-  <select id="networkSelect">
+  <select id="networkSelect" name="networkSelect" autocomplete="off">
     <option value="Fonepay">Fonepay (Business QR)</option>
     <option value="NepalPay">NepalPay (Business QR)</option>
     <option value="Personal">Personal (Bank account)</option>
   </select>
 </div>
 <nav class="nav" aria-label="Main navigation"><button type="button" id="navGenerate">Generate QR</button><button type="button" id="navSettings" aria-current="page">Account settings</button><button type="button" id="navReader">QR Reader</button><button type="button" id="navHistory">History</button></nav>
-<div class="activebar"><label for="profiles">Saved account</label><select id="profiles"><option value="">No accounts saved</option></select></div>
+<div class="activebar"><label for="profiles">Saved account</label><select id="profiles" name="profiles" autocomplete="off"><option value="">No accounts saved</option></select></div>
 </div>
 <main>
 <section class="panel" id="settingsPanel">
 <h2 id="settingsTitle">Fonepay account settings</h2><p class="muted">Scan an original business QR to auto-fill its details or enter verified Fonepay details manually.</p>
 <form id="profileForm" novalidate>
-<label id="nameLabel" for="name">Business name</label><input id="name" maxlength="70" placeholder="e.g. My Store">
+<label id="nameLabel" for="name">Business name</label><input id="name" name="name" maxlength="70" placeholder="e.g. My Store" autocomplete="name">
 <div id="businessFields">
 <div class="recipient" style="margin-top:16px">
 <strong id="scanHeading">Scan original Fonepay QR</strong>
 <p class="muted" style="margin-top:5px">Upload a QR photo or scan the QR using your camera. All processing is local.</p>
-<label for="qrPhoto">Upload QR image</label><input id="qrPhoto" type="file" accept="image/*">
+<label for="qrPhoto">Upload QR image</label><input id="qrPhoto" name="qrPhoto" type="file" accept="image/*">
 <div class="actions"><button class="btn secondary" id="startCamera" type="button">Open camera</button><button class="btn secondary" id="stopCamera" type="button" disabled>Stop camera</button></div>
 <video id="cameraPreview" playsinline muted hidden style="width:100%;border-radius:10px;margin-top:10px" aria-label="QR scanner camera"></video>
-<label for="qrRaw">Or paste decoded QR text</label><textarea id="qrRaw" maxlength="4096" placeholder="Paste raw QR data from a trusted QR reader"></textarea>
+<label for="qrRaw">Or paste decoded QR text</label><textarea id="qrRaw" name="qrRaw" maxlength="4096" placeholder="Paste raw QR data from a trusted QR reader" autocomplete="off"></textarea>
 <div class="actions"><button class="btn secondary" id="parseQR" type="button">Extract QR details</button><button class="btn secondary" id="clearSource" type="button">Use manual entry</button></div>
 <p id="scanStatus" class="status" role="status">Photo decoding works offline with the bundled QR reader. Camera requires permission.</p>
 </div>
-<div id="readDetails" hidden class="notice" style="white-space:pre-wrap;overflow-wrap:anywhere"></div><label for="network">Payment network</label><input id="network" value="Fonepay" readonly><label for="merchantId">Merchant payment identifier</label><input id="merchantId" maxlength="40" placeholder="16 digits or imported NepalPay ID">
+<div id="readDetails" hidden class="notice" style="white-space:pre-wrap;overflow-wrap:anywhere"></div><label for="network">Payment network</label><input id="network" name="network" value="Fonepay" readonly autocomplete="off"><label for="merchantId">Merchant payment identifier</label><input id="merchantId" name="merchantId" maxlength="40" placeholder="16 digits or imported NepalPay ID" autocomplete="off">
 <p class="muted">Use the actual registered QR payment identifier, not a settlement bank account number.</p>
-<label for="terminalId">Registered terminal ID</label><input id="terminalId" inputmode="numeric" maxlength="25" placeholder="Registered terminal ID or label">
-<label for="mcc">Merchant category code (MCC)</label><input id="mcc" inputmode="numeric" maxlength="4" placeholder="4 digits">
-<label for="city">Business city / location</label><input id="city" maxlength="15" placeholder="Registered location">
+<label for="terminalId">Registered terminal ID</label><input id="terminalId" name="terminalId" inputmode="numeric" maxlength="25" placeholder="Registered terminal ID or label" autocomplete="off">
+<label for="mcc">Merchant category code (MCC)</label><input id="mcc" name="mcc" inputmode="numeric" maxlength="4" placeholder="4 digits" autocomplete="off">
+<label for="city">Business city / location</label><input id="city" name="city" maxlength="15" placeholder="Registered location" autocomplete="address-level2">
 </div>
 <div id="personalFields" hidden>
-<label for="accountNumber">Bank account number</label><input id="accountNumber" inputmode="numeric" maxlength="30" placeholder="Enter exact account number">
-<label for="bankName">Bank</label><select id="bankName"><option value="global">Global IME Bank</option><option value="sanima">Sanima Bank</option></select>
-<label for="bankCode">Bank QR code identifier</label><input id="bankCode" maxlength="11" value="GLBBNPKA" readonly>
+<label for="accountNumber">Bank account number</label><input id="accountNumber" name="accountNumber" inputmode="numeric" maxlength="30" placeholder="Enter exact account number" autocomplete="off">
+<label for="bankName">Bank</label><select id="bankName" name="bankName" autocomplete="off"><option value="global">Global IME Bank</option><option value="sanima">Sanima Bank</option></select>
+<label for="bankCode">Bank QR code identifier</label><input id="bankCode" name="bankCode" maxlength="11" value="GLBBNPKA" readonly autocomplete="off">
 <p class="muted">The bank identifier is taken from the genuine QR samples.</p>
-<div id="accountTypeFields" hidden><label for="accountType">Account type / product name</label><input id="accountType" maxlength="70" placeholder="Exact account type, e.g. SANIMA SULAV SAVINGS"></div>
+<div id="accountTypeFields" hidden><label for="accountType">Account type / product name</label><input id="accountType" name="accountType" maxlength="70" placeholder="Exact account type, e.g. SANIMA SULAV SAVINGS" autocomplete="off"></div>
 </div>
 <div class="notice" id="setupNotice">Import a verified static business QR. Dynamic QR codes are read-only.</div>
 <label class="confirm"><input id="permission" type="checkbox"><span>I own or am authorized to use this account and have verified the entered payment identifiers.</span></label>
@@ -72,8 +72,8 @@
 <h2>Generate QR</h2><p class="muted" id="activeRecipient">Choose a saved account.</p>
 <div class="generator-grid"><div><div class="notice" id="compatibility">Payment compatibility depends on account type and payment app. Generated QR history is not payment confirmation.</div>
 <form id="paymentForm" novalidate>
-<label id="amountLabel" for="amount">Amount (NPR)</label><input id="amount" inputmode="decimal" placeholder="0.00">
-<label id="remarksLabel" for="remarks">Remarks</label><input id="remarks" maxlength="25" placeholder="e.g. bag"><p class="small" style="margin-top:6px">1â€“25 English letters, digits, spaces or hyphens.</p>
+<label id="amountLabel" for="amount">Amount (NPR)</label><input id="amount" name="amount" inputmode="decimal" placeholder="0.00" autocomplete="off">
+<label id="remarksLabel" for="remarks">Remarks</label><input id="remarks" name="remarks" maxlength="25" placeholder="e.g. bag" autocomplete="off"><p class="small" style="margin-top:6px">1â€“25 English letters, digits, spaces or hyphens.</p>
 <button class="btn wide" type="submit" id="generate" disabled>Generate QR</button>
 </form></div>
 <div><div class="preview"><p class="small" id="qrRecipient">No account selected</p><div class="big" id="amountPreview">NPR â€”</div><p class="muted" id="remarksPreview"></p><canvas id="qrCanvas" hidden aria-label="Locally generated QR"></canvas><p class="small" id="billPreview"></p><p class="status" role="status" id="paymentStatus">Save an account to begin.</p></div>
@@ -87,7 +87,7 @@
 <p id="readerMsg" class="status" role="status" style="margin-top:12px"></p>
 <div id="readerOut" style="margin-top:12px"></div>
 <details style="margin-top:16px"><summary style="cursor:pointer;font-weight:700;color:#0c6255">Paste QR text instead</summary>
-<div style="margin-top:10px"><textarea id="readerRaw" aria-label="QR text" placeholder="000201..." maxlength="4096"></textarea>
+<div style="margin-top:10px"><textarea id="readerRaw" name="readerRaw" aria-label="QR text" placeholder="000201..." maxlength="4096" autocomplete="off"></textarea>
 <div class="actions"><button class="btn secondary" id="readerGo" type="button">Read text</button></div></div></details>
 <p class="small" style="margin-top:16px">The QR shows what it was generated with. It does not prove legal registration, and it has no PAN. Confirm ownership with the acquiring bank or payment network.</p>
 </section>
