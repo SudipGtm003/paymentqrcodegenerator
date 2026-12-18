@@ -1,4 +1,4 @@
-﻿const CACHE = 'pay-profile-v2';
+﻿const CACHE = 'pay-profile-v3';
 const ASSETS = [
   './',
   './index.html',

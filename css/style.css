@@ -128,7 +128,7 @@ header .settings-btn:hover,.site-nav .settings-btn:hover{background:#1f4f4a;colo
 @media(max-width:900px){
 :root{--pp-dark:#12392E;--pp-ink:#112C24;--pp-lime:#D9F76E;--pp-bg:#F4F7F3;--pp-card:#FFFFFF;--pp-mint:#E6EFE7;--pp-text:#2C2C2C;--pp-muted:#65746F;--pp-line:#E3ECE8}
 body.app-page{background:var(--pp-bg);color:var(--pp-text)}
-.app-page .site-nav{display:none}
+.app-page .site-nav,.app-page .web-header,.app-page .web-sidebar{display:none!important}
 .app-page .app-shell{max-width:440px;margin:0 auto;padding:14px 14px 110px}
 .app-page .app-topbar{display:flex;align-items:center;justify-content:space-between;padding:6px 4px 16px}
 .app-page .app-brand{font-size:23px;font-weight:850;letter-spacing:-.9px;color:var(--pp-dark)}
