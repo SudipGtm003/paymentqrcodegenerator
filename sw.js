@@ -1,4 +1,4 @@
-﻿const CACHE = 'pay-profile-v1';
+﻿const CACHE = 'pay-profile-v2';
 const ASSETS = [
   './',
   './index.html',
@@ -22,11 +22,18 @@ self.addEventListener('activate', (e) => {
 });
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
-  e.respondWith(
-    caches.match(e.request).then(cached => cached || fetch(e.request).then(res => {
+  const isAppAsset = /\.(?:html|css|js|webmanifest)$/i.test(new URL(e.request.url).pathname);
+  if (!isAppAsset) {
+    e.respondWith(caches.match(e.request).then(cached => cached || fetch(e.request).then(res => {
       const copy = res.clone();
       caches.open(CACHE).then(c => c.put(e.request, copy)).catch(() => {});
       return res;
-    }).catch(() => cached))
-  );
+    }).catch(() => cached)));
+    return;
+  }
+  e.respondWith(fetch(e.request).then(res => {
+    const copy = res.clone();
+    caches.open(CACHE).then(c => c.put(e.request, copy)).catch(() => {});
+    return res;
+  }).catch(() => caches.match(e.request)));
 });
