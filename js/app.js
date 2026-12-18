@@ -129,7 +129,7 @@ function save(){try{localStorage.setItem(STORE,JSON.stringify(state));message("s
 function networkOf(p){return p.type==="personal"?"Personal":p.network||"Fonepay";}
 function matchingProfiles(){return state.profiles.filter(p=>networkOf(p)===selectedNetwork);}
 function current(){return matchingProfiles().find(p=>p.id===state.active);}
-function showView(next){if(next!=="settings")stopScanner();if(next!=="reader"&&typeof stopReaderCam==="function")stopReaderCam();view=next;for(const [key,id,nav] of [["settings","settingsPanel","navSettings"],["generate","generatePanel","navGenerate"],["reader","readerPanel","navReader"],["history","historyPanel","navHistory"]]){const panel=$(id),btn=$(nav); if(panel) panel.hidden=next!==key; if(btn) btn.setAttribute("aria-current",next===key?"page":"false");}}
+function showView(next){if(next!=="settings")stopScanner();if(next!=="reader"&&typeof stopReaderCam==="function")stopReaderCam();view=next;for(const [key,id,nav] of [["home","homePanel","navHome"],["settings","settingsPanel","navSettings"],["generate","generatePanel","navGenerate"],["reader","readerPanel","navReader"],["history","historyPanel","navHistory"]]){const panel=$(id),btn=$(nav); if(panel) panel.hidden=next!==key; if(btn){if(next===key)btn.setAttribute("aria-current","page");else btn.removeAttribute("aria-current");}}}
 function updateNetworkUI(){
  const sel=$("networkSelect"); if(sel) sel.value=selectedNetwork;
  const b=$("business"),n=$("nepalpay"),p=$("personal");
@@ -161,11 +161,15 @@ const networkSel=$("networkSelect");
 if(networkSel){networkSel.addEventListener("change",()=>selectNetwork(networkSel.value));}
 const bBtn=$("business"),nBtn=$("nepalpay"),pBtn=$("personal");
 if(bBtn&&nBtn&&pBtn){bBtn.addEventListener("click",()=>selectNetwork("Fonepay"));nBtn.addEventListener("click",()=>selectNetwork("NepalPay"));pBtn.addEventListener("click",()=>selectNetwork("Personal"));}
-const ng=$("navGenerate"),ns=$("navSettings"),nr=$("navReader"),nh=$("navHistory");
+const nhome=$("navHome"),ng=$("navGenerate"),ns=$("navSettings"),nr=$("navReader"),nh=$("navHistory");
+if(nhome) nhome.addEventListener("click",()=>showView("home"));
 if(ng) ng.addEventListener("click",()=>showView("generate"));
 if(ns) ns.addEventListener("click",()=>showView("settings"));
 if(nr) nr.addEventListener("click",()=>showView("reader"));
 if(nh) nh.addEventListener("click",()=>showView("history"));
+const homeCreate=$("homeCreate"),homeScan=$("homeScan");
+if(homeCreate) homeCreate.addEventListener("click",()=>showView("generate"));
+if(homeScan) homeScan.addEventListener("click",()=>showView("reader"));
 $("bankName").addEventListener("change",updateBank);
 for(const id of ["name","merchantId","terminalId","mcc","city","accountNumber","bankCode","accountType"])$(id).addEventListener("input",()=>{$("permission").checked=false;});
 function stopScanner(){
@@ -280,7 +284,8 @@ $("readerCam").addEventListener("click",async()=>{if(readerBusy)return;readerBus
 $("readerCamStop").addEventListener("click",()=>{stopReaderCam();$("readerMsg").textContent="";$("readerMsg").className="status";});
 $("readerFile").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;stopReaderCam();$("readerOut").textContent="";$("readerMsg").textContent="Readingâ€¦";$("readerMsg").className="status";const img=new Image(),url=URL.createObjectURL(f);img.onerror=()=>{$("readerMsg").textContent="That file could not be opened. Choose a JPG or PNG.";$("readerMsg").className="status error";};img.onload=()=>{URL.revokeObjectURL(url);const c=document.createElement("canvas"),g=c.getContext("2d",{willReadFrequently:true});for(const max of [1600,1000,700,2400]){const k=Math.min(1,max/Math.max(img.width,img.height));c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);g.drawImage(img,0,0,c.width,c.height);const q=window.jsQR&&jsQR(g.getImageData(0,0,c.width,c.height).data,c.width,c.height);if(q){$("readerRaw").value=q.data;readerShow(q.data);return;}}$("readerMsg").textContent="No QR code could be read. Crop closer to the QR and try again.";$("readerMsg").className="status error";};img.src=url;e.target.value="";});
 
-const startView={reader:"reader",generate:"generate",history:"history",settings:"settings"}[location.hash.replace("#","")]||(current()?"generate":"settings");
+const viewMap={home:"home",reader:"reader",generate:"generate",history:"history",settings:"settings"};
+const startView=viewMap[location.hash.replace("#","")]||"home";
 showView(startView);
-window.addEventListener("hashchange",()=>{const v={reader:"reader",generate:"generate",history:"history",settings:"settings"}[location.hash.replace("#","")]; if(v) showView(v);});
+window.addEventListener("hashchange",()=>{const v=viewMap[location.hash.replace("#","")]; if(v) showView(v);});
 })();
