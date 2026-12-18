@@ -124,7 +124,8 @@ header .settings-btn:hover,.site-nav .settings-btn:hover{background:#1f4f4a;colo
 .install-banner .btn{padding:10px 14px}
 .install-banner .install-close{background:transparent;border:0;color:#526c67;font-weight:700;margin-left:auto;cursor:pointer;padding:4px}
 .install-banner .install-top{display:flex;gap:10px;align-items:flex-start}
-/* ===== Figma-inspired mobile app UI ===== */
+/* ===== Figma-inspired mobile app UI (mobile only) ===== */
+@media(max-width:900px){
 :root{--pp-dark:#12392E;--pp-ink:#112C24;--pp-lime:#D9F76E;--pp-bg:#F4F7F3;--pp-card:#FFFFFF;--pp-mint:#E6EFE7;--pp-text:#2C2C2C;--pp-muted:#65746F;--pp-line:#E3ECE8}
 body.app-page{background:var(--pp-bg);color:var(--pp-text)}
 .app-page .site-nav{display:none}
@@ -185,9 +186,63 @@ body.app-page{background:var(--pp-bg);color:var(--pp-text)}
 .app-bottom-nav button[aria-current="page"] .nav-ico{background:var(--pp-lime)}
 .app-page .site-footer{padding-bottom:100px}
 .app-page .install-banner{bottom:84px;max-width:412px;border-radius:18px;border-color:var(--pp-line)}
-@media(max-width:900px){
-  .app-page .site-nav{display:none}
-}
+} /* end mobile UI */
+
+/* ===== Desktop web UI ===== */
 @media(min-width:901px){
-  .app-page .app-shell{margin-top:22px;border:1px solid var(--pp-line);border-radius:28px;background:var(--pp-bg);box-shadow:0 18px 50px rgba(18,57,46,.12)}
+  body.app-page{background:#f0f5f4;color:#132e33}
+  .app-page .site-nav{display:flex}
+  .app-page .web-header{display:flex;justify-content:space-between;align-items:center;gap:16px;background:#123f3c;color:#fff;padding:32px max(24px,calc((100vw - 1130px)/2))}
+  .app-page .web-header h1{font-size:29px;margin:0;letter-spacing:-.8px}
+  .app-page .web-header p{color:#c6e0d9;margin:8px 0 0;font-size:14px}
+  .app-page .web-header-tag{font-size:12px;background:#285a54;padding:8px 12px;border-radius:20px;white-space:nowrap}
+  .app-page .app-topbar,.app-page .app-bottom-nav{display:none}
+  .app-page .app-shell{max-width:1020px;margin:0 auto;padding:24px 24px 0;display:grid;grid-template-columns:210px minmax(0,1fr);grid-template-areas:"side network" "side saved" "side main";gap:16px 24px;align-items:start}
+  .app-page .web-sidebar{grid-area:side;display:flex;flex-direction:column;gap:6px;background:#fff;border:1px solid #dce8e4;border-radius:16px;padding:12px;box-shadow:0 5px 18px #16413a08}
+  .web-sidebar button{border:0;background:transparent;color:#42665d;font-weight:700;text-align:left;padding:11px 12px;border-radius:10px;font-size:14px}
+  .web-sidebar button:hover{background:#edf7f4;color:#0c6255}
+  .web-sidebar button[aria-current="page"]{background:#e5f7ef;color:#087d68;box-shadow:inset 3px 0 0 #087d68}
+  .app-page .network-setting{grid-area:network;max-width:none;margin:0;background:transparent;border:0;padding:0}
+  .app-page .network-setting .network-title{font-size:14px;font-weight:700;margin:0 0 9px;color:#132e33}
+  .app-page .network-setting select{background:#fff;font-weight:600;padding:12px;border-radius:10px;border-color:#b9d0c8}
+  .app-page .saved-row{grid-area:saved;display:flex;align-items:center;gap:12px;margin:0;background:transparent;border:0;padding:0;color:#526c67;font-size:13px}
+  .app-page .saved-row label{margin:0;white-space:nowrap;font-size:13px;color:#526c67}
+  .app-page .saved-row select{flex:1;min-width:0;padding:12px;border-radius:10px;border-color:#b9d0c8}
+  .app-page .settings-btn{background:#fff;border:1px solid #cfdeda;border-radius:10px;color:#1a4a43;width:auto;height:auto;padding:8px 10px}
+  .app-page main{grid-area:main;display:block;width:100%;padding:0}
+  .app-page .panel{max-width:none;margin:0 0 18px;padding:25px;border:1px solid #dce8e4;border-radius:18px;box-shadow:0 5px 18px #16413a08;background:#fff}
+  .app-page .panel h2{font-size:21px;color:#132e33;margin:0 0 7px}
+  .app-page .muted,.app-page .small{color:#526c67;font-size:13px}
+  .app-page label{font-size:13px;font-weight:700;color:#132e33;margin:16px 0 6px}
+  .app-page input,.app-page select,.app-page textarea{border:1px solid #b9d0c8;border-radius:10px;padding:12px;background:#fff;color:#122e29!important;-webkit-text-fill-color:#122e29}
+  .app-page input:focus,.app-page select:focus,.app-page textarea:focus{border-color:#14836e;box-shadow:0 0 0 3px #14836e22}
+  .app-page .btn{border:0;border-radius:10px;padding:13px 16px;background:#087d68;color:#fff;font-weight:700}
+  .app-page .btn:hover{background:#066a58}
+  .app-page .btn.secondary{background:#e6f2ee;color:#0c6255}
+  .app-page .btn.danger{background:#fff0ee;color:#a33b38}
+  .app-page .wide{width:100%;margin-top:16px}
+  .app-page .actions{flex-direction:row;flex-wrap:wrap;margin-top:12px}
+  .app-page .actions .btn,.app-page .actions button{width:auto}
+  .app-page .notice{background:#fff4de;border:1px solid #f1dfb9;border-radius:12px;color:#77561a}
+  .app-page .recipient{background:#f5faf8;border:0;border-radius:10px;padding:12px}
+  .app-page .preview{min-height:310px;border:1px solid #dce8e4;border-radius:16px;background:#fbfdfc;padding:18px}
+  .app-page .preview canvas{background:transparent;padding:0;max-width:300px}
+  .app-page .big{color:#134b3f;font-size:34px;font-weight:750}
+  .app-page .history-item{background:#f4f9f7;border:0;border-radius:10px;padding:12px}
+  .app-page .file-label{display:inline-block;text-align:left;margin-top:16px}
+  .app-page .app-home{background:#fff;border:1px solid #dce8e4;color:#132e33;padding:24px;overflow:visible}
+  .app-page .app-home::after,.app-page .app-home::before{display:none}
+  .app-page .eyebrow{color:#087d68;font-size:11px}
+  .app-page .app-home h1{color:#123f3c;font-size:26px;line-height:1.2}
+  .app-page .hero-copy{color:#526c67;font-size:14px}
+  .app-page .hero-actions{display:flex;gap:10px;flex-wrap:wrap;max-width:420px}
+  .app-page .app-home .btn{background:#087d68;color:#fff;border-radius:10px}
+  .app-page .app-home .btn.secondary{background:#e6f2ee;color:#0c6255;border:0}
+  .app-page .quick-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
+  .app-page .quick-card{background:#f5faf8;border:1px solid #dce8e4;border-radius:12px;color:#123f3c;padding:14px}
+  .app-page .quick-card:hover{background:#edf7f4}
+  .app-page .quick-icon{background:#e6f2ee;color:#087d68;width:32px;height:32px}
+  .app-page .quick-card small{color:#526c67}
+  .app-page .site-footer{padding-bottom:22px}
+  .app-page .install-banner{bottom:12px;max-width:520px;border-radius:16px;border-color:#d6e6e1}
 }

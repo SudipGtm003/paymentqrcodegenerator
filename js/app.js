@@ -129,7 +129,7 @@ function save(){try{localStorage.setItem(STORE,JSON.stringify(state));message("s
 function networkOf(p){return p.type==="personal"?"Personal":p.network||"Fonepay";}
 function matchingProfiles(){return state.profiles.filter(p=>networkOf(p)===selectedNetwork);}
 function current(){return matchingProfiles().find(p=>p.id===state.active);}
-function showView(next){if(next!=="settings")stopScanner();if(next!=="reader"&&typeof stopReaderCam==="function")stopReaderCam();view=next;for(const [key,id,nav] of [["home","homePanel","navHome"],["settings","settingsPanel","navSettings"],["generate","generatePanel","navGenerate"],["reader","readerPanel","navReader"],["history","historyPanel","navHistory"]]){const panel=$(id),btn=$(nav); if(panel) panel.hidden=next!==key; if(btn){if(next===key)btn.setAttribute("aria-current","page");else btn.removeAttribute("aria-current");}}}
+function showView(next){if(next!=="settings")stopScanner();if(next!=="reader"&&typeof stopReaderCam==="function")stopReaderCam();view=next;for(const [key,id,nav,webNav] of [["home","homePanel","navHome","webNavHome"],["settings","settingsPanel","navSettings","webNavSettings"],["generate","generatePanel","navGenerate","webNavGenerate"],["reader","readerPanel","navReader","webNavReader"],["history","historyPanel","navHistory","webNavHistory"]]){const panel=$(id),btn=$(nav),web=$(webNav); if(panel) panel.hidden=next!==key; for(const b of [btn,web]){if(!b)continue;if(next===key)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");}}}
 function updateNetworkUI(){
  const sel=$("networkSelect"); if(sel) sel.value=selectedNetwork;
  const b=$("business"),n=$("nepalpay"),p=$("personal");
@@ -285,7 +285,17 @@ $("readerCamStop").addEventListener("click",()=>{stopReaderCam();$("readerMsg").
 $("readerFile").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;stopReaderCam();$("readerOut").textContent="";$("readerMsg").textContent="Readingâ€¦";$("readerMsg").className="status";const img=new Image(),url=URL.createObjectURL(f);img.onerror=()=>{$("readerMsg").textContent="That file could not be opened. Choose a JPG or PNG.";$("readerMsg").className="status error";};img.onload=()=>{URL.revokeObjectURL(url);const c=document.createElement("canvas"),g=c.getContext("2d",{willReadFrequently:true});for(const max of [1600,1000,700,2400]){const k=Math.min(1,max/Math.max(img.width,img.height));c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);g.drawImage(img,0,0,c.width,c.height);const q=window.jsQR&&jsQR(g.getImageData(0,0,c.width,c.height).data,c.width,c.height);if(q){$("readerRaw").value=q.data;readerShow(q.data);return;}}$("readerMsg").textContent="No QR code could be read. Crop closer to the QR and try again.";$("readerMsg").className="status error";};img.src=url;e.target.value="";});
 
 const viewMap={home:"home",reader:"reader",generate:"generate",history:"history",settings:"settings"};
-const startView=viewMap[location.hash.replace("#","")]||"home";
+const isMobileUi=()=>window.matchMedia("(max-width: 900px)").matches;
+const defaultView=()=>isMobileUi()?"home":(current()?"generate":"settings");
+const startView=viewMap[location.hash.replace("#","")]||defaultView();
 showView(startView);
 window.addEventListener("hashchange",()=>{const v=viewMap[location.hash.replace("#","")]; if(v) showView(v);});
+const webNavHome=$("webNavHome"),webNavGenerate=$("webNavGenerate"),webNavReader=$("webNavReader"),webNavHistory=$("webNavHistory"),webNavSettings=$("webNavSettings");
+if(webNavHome) webNavHome.addEventListener("click",()=>showView("home"));
+if(webNavGenerate) webNavGenerate.addEventListener("click",()=>showView("generate"));
+if(webNavReader) webNavReader.addEventListener("click",()=>showView("reader"));
+if(webNavHistory) webNavHistory.addEventListener("click",()=>showView("history"));
+if(webNavSettings) webNavSettings.addEventListener("click",()=>showView("settings"));
+let wasMobile=isMobileUi();
+window.addEventListener("resize",()=>{const now=isMobileUi();if(now!==wasMobile){wasMobile=now;if(!location.hash)showView(defaultView());}});
 })();

@@ -7,7 +7,7 @@ Pay Profile is a simple local web app for Nepal payment QR generation and QR rea
 - QR Reader / Inspector to scan, upload, or paste QR text and view merchant details
 - Save account details locally on the device/browser
 - View local QR generation history
-- Mobile-friendly design
+- Separate web UI (desktop) and mobile app-style UI (phone/tablet), selected automatically
 - Install/Add to Home Screen support (PWA)
 
 ## Pages
