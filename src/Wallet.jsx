@@ -14,6 +14,7 @@ import {
   ArrowRight,
   X,
   ReceiptText,
+  Trash2,
 } from "lucide-react";
 import { networkOf } from "./payment.js";
 
@@ -204,7 +205,7 @@ export default function WalletHome({
     </div>
   );
 }
-export function WalletRows({ items }) {
+export function WalletRows({ items, onDelete }) {
   return (
     <div className="walletRows">
       {items.length ? (
@@ -218,6 +219,7 @@ export function WalletRows({ items }) {
               <small>{x.bill}</small>
             </div>
             <b>NPR {x.amount}</b>
+            {onDelete && <button className="link" aria-label="Delete QR record" onClick={() => onDelete(x)}><Trash2 /></button>}
           </div>
         ))
       ) : (
