@@ -487,3 +487,29 @@
     padding: 7px 10px;
   }
 }
+
+/* Prominent central Create action on mobile navigation. */
+.wallet .bottom #navGenerate {
+  position: relative;
+  color: var(--primary);
+  font-weight: 800;
+  overflow: visible;
+}
+.wallet .bottom #navGenerate > span {
+  width: 58px;
+  height: 58px;
+  margin-top: -30px;
+  border-radius: 50%;
+  background: #007564;
+  color: #fff;
+  border: 4px solid var(--surface);
+  box-shadow: 0 4px 12px #00756440;
+  box-sizing: border-box;
+}
+.wallet .bottom #navGenerate svg {
+  width: 29px;
+  height: 29px;
+}
+.wallet .bottom #navGenerate:active > span {
+  transform: scale(.95);
+}
