@@ -17,7 +17,7 @@
     system-ui,
     sans-serif;
   color: var(--ink);
-  background: #f5f7fb;
+  background: var(--page);
 }
 * {
   box-sizing: border-box;
@@ -139,7 +139,7 @@ h2 {
   top: 50px;
   width: 228px;
   padding: 8px;
-  background: white;
+  background: var(--surface);
   border-radius: 16px;
   border: 1px solid var(--line);
   box-shadow: 0 12px 36px #24155b1c;
@@ -189,8 +189,8 @@ textarea {
   display: block;
   width: 100%;
   min-width: 0;
-  background: white;
-  border: 1px solid #dadbea;
+  background: var(--surface);
+  border: 1px solid var(--stroke);
   border-radius: 11px;
   padding: 13px;
   margin-top: 6px;
@@ -200,7 +200,7 @@ textarea {
 }
 input:read-only:not([type="checkbox"]) {
   color: var(--sub);
-  background: #f1f2f8;
+  background: var(--muted-surface);
 }
 input:focus,
 textarea:focus,
@@ -263,10 +263,10 @@ label {
   background: #ffedf2;
 }
 .recipient {
-  background: #f8fafc;
+  background: var(--muted-surface);
   border-radius: 16px;
   padding: 18px;
-  border: 1px dashed #c5c3de;
+  border: 1px dashed var(--stroke);
 }
 .file-label,
 .recipient > .actions:first-of-type {
@@ -280,7 +280,7 @@ label {
 textarea {
   min-height: 80px;
   resize: vertical;
-  background: white;
+  background: var(--surface);
 }
 video {
   display: block;
@@ -364,7 +364,7 @@ dd {
   margin: 25px 0;
 }
 .info-card {
-  background: white;
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 20px;
   padding: clamp(20px, 4vw, 42px);
@@ -384,7 +384,7 @@ dd {
   margin-top: 22px;
 }
 .contact-item {
-  background: #f5f7fb;
+  background: var(--page);
   padding: 18px;
   border-radius: 14px;
 }
@@ -445,7 +445,7 @@ dd {
 .panel,
 .selectors,
 .stats section {
-  background: white;
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 15px;
   box-shadow: 0 2px 4px #132f5004;
@@ -502,7 +502,7 @@ dd {
 }
 .money {
   margin-top: 6px;
-  border: 1px solid #dae1eb;
+  border: 1px solid var(--stroke);
   padding: 0 15px;
   border-radius: 9px;
 }
@@ -527,9 +527,9 @@ dd {
 }
 .presets button {
   flex: 1;
-  background: #f4f7fc;
+  background: var(--muted-surface);
   border-radius: 7px;
-  color: #485978;
+  color: var(--nav-text);
   font-weight: 650;
   padding: 7px;
   font-size: 12px;

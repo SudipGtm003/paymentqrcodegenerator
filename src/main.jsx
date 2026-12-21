@@ -31,6 +31,8 @@ import {
   Mail,
   Layers,
   X,
+  Sun,
+  Moon,
   CalendarDays,
   ArrowLeft,
 } from "lucide-react";
@@ -39,6 +41,7 @@ import WalletHome, { WalletRows } from "./Wallet.jsx";
 import { Metrics, Ledger } from "./Desk.jsx";
 import "./desk.css";
 import "./wallet.css";
+import "./theme.css";
 const tabs = [
   ["Home", "Home", "Dashboard", LayoutGrid],
   ["Generate", "Create", "Create QR", QrCode],
@@ -314,6 +317,16 @@ function App() {
                 Install app
               </button>
             )}
+            <button type="button" className="themeToggle">
+              <span className="night" title="Switch to dark mode">
+                <Moon aria-hidden="true" />
+                <span>Dark mode</span>
+              </span>
+              <span className="day" title="Switch to light mode">
+                <Sun aria-hidden="true" />
+                <span>Light mode</span>
+              </span>
+            </button>
             <button
               id="settingsMenuBtn"
               aria-label="More options"

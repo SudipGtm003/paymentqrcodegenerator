@@ -9,6 +9,7 @@ const files = [
   "icons/mark.svg",
   "js/jsqr.js",
   "js/qrcode.js",
+  "js/theme.js",
   "js/site.js",
   "manifest.webmanifest",
   "icons/icon-192.png",

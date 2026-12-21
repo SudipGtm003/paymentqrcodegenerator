@@ -1,0 +1,190 @@
+:root {
+  --surface: #fff;
+  --page: #f5f7fb;
+  --muted-surface: #f3f6fb;
+  --stroke: #d9e1ec;
+  --nav-text: #43546c;
+  --positive: #008367;
+  --grid-bg: #f7faff;
+  --grid-dot: #dce6f4;
+  color-scheme: light;
+}
+.themeToggle {
+  display: grid;
+  place-items: center;
+  min-height: 40px;
+  padding: 0 12px;
+  background: var(--muted-surface);
+  color: var(--ink);
+  border-radius: 9px;
+  font-size: 13px;
+}
+.themeToggle > span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.themeToggle svg {
+  width: 17px;
+  height: 17px;
+}
+.themeToggle:hover {
+  background: var(--soft);
+}
+.themeToggle .day,
+[data-theme="dark"] .themeToggle .night {
+  display: none;
+}
+[data-theme="dark"] .themeToggle .day {
+  display: flex;
+}
+.info .themeToggle {
+  order: 2;
+}
+.wallet .themeToggle {
+  background: #ffffff1f;
+  color: white;
+  border-radius: 50%;
+  min-height: 38px;
+  width: 38px;
+  padding: 0;
+}
+.wallet .themeToggle svg {
+  width: 19px;
+  height: 19px;
+}
+@media (max-width: 1050px) {
+  .tools .themeToggle > span > span {
+    position: absolute;
+    clip-path: inset(50%);
+    height: 1px;
+    width: 1px;
+    overflow: hidden;
+  }
+}
+@media (max-width: 620px) {
+  .info .themeToggle {
+    order: 0;
+  }
+  .info .site-nav-links {
+    order: 1;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #e9f0fa;
+  --sub: #a7b8cf;
+  --nav-text: #c5d3e6;
+  --page: #0b1320;
+  --surface: #131f32;
+  --muted-surface: #1b2a41;
+  --line: #283a52;
+  --stroke: #374c67;
+  --primary: #8db6ff;
+  --positive: #59dcbb;
+  --soft: #20385d;
+  --grid-bg: #101b2d;
+  --grid-dot: #283c56;
+}
+[data-theme="dark"] .wallet {
+  --ink: #e5f6f1;
+  --sub: #a1bcb7;
+  --line: #27433f;
+  --surface: #122925;
+  --muted-surface: #1b3531;
+  --stroke: #355650;
+  --primary: #64e3c2;
+  --soft: #1b443c;
+  background: #091c19;
+}
+[data-theme="dark"] .wallet header {
+  background: #073f39;
+}
+[data-theme="dark"] .pass {
+  background: linear-gradient(#073f39, #005749);
+}
+[data-theme="dark"] .mountains {
+  filter: brightness(0.8);
+}
+[data-theme="dark"] .wallet .bottom button:not([aria-current]) {
+  color: var(--sub);
+}
+[data-theme="dark"] .wallet :is(.amountLabel, .recipient) {
+  background: var(--muted-surface);
+}
+[data-theme="dark"] .btn:not(.secondary):not(.danger) {
+  background: #2a60d9;
+  color: white;
+}
+[data-theme="dark"] .wallet .btn:not(.secondary):not(.danger),
+[data-theme="dark"]
+  .wallet
+  #readerPanel
+  .recipient
+  > .actions:first-of-type
+  button,
+[data-theme="dark"] .wallet .presets [aria-pressed="true"] {
+  background: #007963;
+  color: white;
+}
+[data-theme="dark"] .btn.danger,
+[data-theme="dark"] [role="alert"] {
+  color: #ffabb7;
+}
+[data-theme="dark"] .btn.danger {
+  background: #4a2434;
+}
+[data-theme="dark"] .desk .pageTitle .btn {
+  background: var(--surface);
+  color: var(--ink);
+}
+[data-theme="dark"] .tag {
+  background: var(--soft);
+  color: var(--primary);
+}
+[data-theme="dark"] .stats section span {
+  background: #213a60;
+  color: #8ab7ff;
+}
+[data-theme="dark"] .stats section:nth-child(2) span {
+  background: #153d3d;
+  color: #6ee3c5;
+}
+[data-theme="dark"] .stats section:nth-child(3) span {
+  background: #352d57;
+  color: #c8afff;
+}
+[data-theme="dark"] .wallet :is(.shortcuts, .channels) button span,
+[data-theme="dark"] .wallet :is(.mini, .quiet span) {
+  background: #1a433b;
+  color: #69dec0;
+}
+[data-theme="dark"]
+  .wallet
+  :is(.shortcuts, .channels)
+  button:nth-child(2)
+  span {
+  background: #203d54;
+  color: #8dc6ff;
+}
+[data-theme="dark"] .wallet .shortcuts button:nth-child(3) span {
+  background: #483a23;
+  color: #ffd186;
+}
+[data-theme="dark"] .wallet .shortcuts button:nth-child(4) span {
+  background: #3a3151;
+  color: #d6b2ff;
+}
+[data-theme="dark"] .wallet .channels button:first-child span {
+  background: #462833;
+  color: #ff99ad;
+}
+#qrCanvas {
+  background: white;
+  color-scheme: light;
+}
+input::placeholder,
+textarea::placeholder {
+  color: var(--sub);
+  opacity: 1;
+}

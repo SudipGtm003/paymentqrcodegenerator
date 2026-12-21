@@ -113,8 +113,8 @@
 .shortcuts,
 .channels,
 .walletRows {
-  background: white;
-  border: 1px solid #e8efed;
+  background: var(--surface);
+  border: 1px solid var(--line);
   border-radius: 20px;
   box-shadow: 0 5px 15px #194e3c06;
 }
@@ -185,7 +185,7 @@
   font-size: 12px;
 }
 .channels button + button {
-  border-left: 1px solid #ebefef;
+  border-left: 1px solid var(--line);
 }
 .channels span {
   border-radius: 50%;
@@ -245,10 +245,10 @@
   bottom: 0;
   left: 0;
   right: 0;
-  background: white;
+  background: var(--surface);
   z-index: 5;
   padding: 12px 7px calc(11px + env(safe-area-inset-bottom));
-  border-top: 1px solid #e4eeeb;
+  border-top: 1px solid var(--line);
   display: flex;
   justify-content: center;
   box-shadow: 0 -5px 24px #044e3d09;
@@ -292,7 +292,7 @@
   inset: auto 0 0;
   width: min(100%, 600px);
   margin: 0 auto;
-  background: white;
+  background: var(--surface);
   color: var(--ink);
   padding: 0;
   border: none;
@@ -341,7 +341,7 @@
 .wallet textarea,
 .wallet select {
   font-size: 16px;
-  border-color: #d3e3df;
+  border-color: var(--line);
 }
 .wallet select {
   padding: 11px 6px;
@@ -401,7 +401,7 @@
 }
 .wallet .recipient {
   background: #f6faf8;
-  border: 1px dashed #c2d9d2;
+  border: 1px dashed var(--line);
   padding: 13px;
   display: flex;
   flex-direction: column;

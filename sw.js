@@ -8,6 +8,7 @@ const ASSETS = [
   "./icons/mark.svg",
   "./js/pay.js",
   "./js/pay.css",
+  "./js/theme.js",
   "./js/site.js",
   "./js/jsqr.js",
   "./js/qrcode.js",
