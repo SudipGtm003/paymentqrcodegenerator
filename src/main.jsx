@@ -43,7 +43,7 @@ const tabs = [
   ["Settings", "Accounts", "Accounts", Wallet],
 ];
 function Navigation({ mobile, view, go }) {
-  return tabs.map(([key, label, title, Icon]) => (
+  return (mobile ? [tabs[0], tabs[2], tabs[1], tabs[3], tabs[4]] : tabs).map(([key, label, title, Icon]) => (
     <button
       key={key}
       id={(mobile ? "nav" : "webNav") + key}
@@ -293,9 +293,9 @@ function App({ data, commit, status, accountMenu, warning, user }) {
             </>
           )}
           <div className="tools">
-            <span className="syncState" role="status">
+            {!mobile && <span className="syncState" role="status">
               {status}
-            </span>
+            </span>}
             {!mobile && (
               <button className="install" onClick={install}>
                 <Download />
