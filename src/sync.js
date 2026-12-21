@@ -19,6 +19,8 @@ export function merge(before, after, remote) {
   }
   if (profiles.size > 100) throw new Error("limit");
   const seen = new Set(before.history.map((x) => x.bill));
+  const retained = new Set(after.history.map((x) => x.bill));
+  const removed = new Set([...seen].filter((bill) => !retained.has(bill)));
   const additions = after.history.filter((x) => !seen.has(x.bill));
   for (const item of additions) {
     if (
@@ -30,7 +32,7 @@ export function merge(before, after, remote) {
   const bills = new Set();
   const history = [...additions, ...remote.history]
     .filter((x) => {
-      if (!profiles.has(x.profile) || bills.has(x.bill)) return false;
+      if (removed.has(x.bill) || !profiles.has(x.profile) || bills.has(x.bill)) return false;
       bills.add(x.bill);
       return true;
     })
