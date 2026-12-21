@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#123f3c">
+<meta name="theme-color" content="#6046ea">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -12,35 +12,22 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <title>Pay Profile - Contact</title>
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="js/pay.css">
 </head>
-<body>
+<body class="info">
 <nav class="site-nav" aria-label="Primary navigation">
-  <a class="brand" href="index.html">Pay Profile</a>
+  <a class="brand" href="index.html"><img width="36" height="36" alt="" src="icons/mark.svg">Pay Profile</a>
   <div class="site-nav-links">
     <a href="index.html">Home</a>
     <a href="about.html">About</a>
     <a href="services.html">Services</a>
     <a href="contact.html" aria-current="page">Contact</a>
-    
+  </div>
 </nav>
-<header><div><h1>Contact</h1><p>Get in touch</p></div><div class="header-right">
-  <div class="nav-settings">
-      <button type="button" class="settings-btn" id="settingsMenuBtn" aria-label="Settings" aria-haspopup="true" aria-expanded="false">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.55V21a2 2 0 0 1-4 0v-.09a1.7 1.7 0 0 0-1.11-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1.03H3a2 2 0 0 1 0-4h.09A1.7 1.7 0 0 0 4.64 8.86a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 0 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9a1.7 1.7 0 0 0 1.55 1H21a2 2 0 0 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"></path></svg>
-      </button>
-      <div class="settings-menu" id="settingsMenu" role="menu" aria-label="Settings menu">
-        <a role="menuitem" href="index.html#generate">Generate QR</a>
-        <a role="menuitem" href="index.html#settings">Account settings</a>
-        <a role="menuitem" href="index.html#reader">QR Reader</a>
-        <a role="menuitem" href="index.html#history">History</a>
-      </div>
-    </div>
-</div></header>
 <main class="page-content">
   <section class="info-card">
     <h2>Contact Information</h2>
-    <p class="muted">Update these details with your real contact information.</p>
+
     <div class="contact-grid">
       <div class="contact-item">
         <strong>Email</strong>
@@ -64,29 +51,6 @@
    
   </div>
 </footer>
-<div class="install-banner" id="installBanner" role="dialog" aria-live="polite" aria-label="Install app">
-  <div class="install-top">
-    <div style="flex:1">
-      <h3>Install Pay Profile</h3>
-      <p id="installText">Install this app on your phone for quick access.</p>
-    </div>
-    <button type="button" class="install-close" id="installClose" aria-label="Close">✕</button>
-  </div>
-  <div class="install-actions">
-    <button type="button" class="btn" id="installBtn">Install / Add shortcut</button>
-    <button type="button" class="btn secondary" id="installLater">Later</button>
-  </div>
-</div>
 <script src="js/site.js"></script>
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-

@@ -1,3 +1,4 @@
+import { ImageUp, Camera } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 import { readerShow } from "./payment.js";
 async function scanImage(image, sizes) {
@@ -140,9 +141,13 @@ export default function Scanner({
   const fileId = importing ? "qrPhoto" : "readerFile";
   return (
     <div className="recipient">
-      <label htmlFor={fileId} className="btn secondary file-label">
-        Choose QR image
-      </label>
+      <button
+        type="button"
+        onClick={() => document.getElementById(fileId).click()}
+        className="btn secondary file-label"
+      >
+        <ImageUp /> Choose QR image
+      </button>
       <input
         hidden
         id={fileId}
@@ -156,6 +161,7 @@ export default function Scanner({
           type="button"
           onClick={live ? stop : start}
         >
+          <Camera />
           {live ? "Stop camera" : "Open camera"}
         </button>
       </div>

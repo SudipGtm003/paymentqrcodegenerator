@@ -97,6 +97,19 @@ export default function Accounts({
   return (
     <section id="settingsPanel" className="panel" hidden={!active}>
       <h2>{edit ? "Edit account" : network + " account settings"}</h2>
+      {current && (
+        <button
+          type="button"
+          className="manageLink"
+          onClick={() =>
+            document
+              .getElementById("manage")
+              .scrollIntoView({ block: "center" })
+          }
+        >
+          Manage {current.name} ↓
+        </button>
+      )}
       <form id="profileForm" onSubmit={submit}>
         {!personal && (
           <>
@@ -178,7 +191,7 @@ export default function Accounts({
           {message}
         </p>
       </form>
-      <div className="section">
+      <div className="section" id="manage" hidden={!current}>
         <h2>Manage selected account</h2>
         <p>
           Details are stored in plain browser storage. Use a trusted device.

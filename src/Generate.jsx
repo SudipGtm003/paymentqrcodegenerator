@@ -1,3 +1,4 @@
+import { QrCode, Share2, Download } from "lucide-react";
 import { useState, useRef } from "react";
 import { drawQR, randomHex, buildPayload } from "./payment.js";
 export default function Generate({ profile: p, record, active, setup }) {
@@ -18,12 +19,37 @@ export default function Generate({ profile: p, record, active, setup }) {
       );
       drawQR(canvas.current, result.payload);
       setQR(result);
+      if (matchMedia("(max-width:620px)").matches)
+        requestAnimationFrame(() =>
+          canvas.current
+            ?.closest(".preview")
+            .scrollIntoView({ block: "start" }),
+        );
       const { amount, remarks, bill } = result;
       record({ profile: p.id, amount, remarks, bill });
       status("Generated locally. Verify the recipient in the payment app.");
     } catch (e) {
       setQR(null);
       status(e.message);
+    }
+  }
+  const [amount, setAmount] = useState("");
+  async function share() {
+    const blob = await new Promise((resolve) => canvas.current.toBlob(resolve));
+    if (!blob) {
+      status("Could not prepare the image. Download the PNG instead.");
+      return;
+    }
+    const files = [new File([blob], qr.bill + ".png", { type: "image/png" })];
+    try {
+      if (!navigator.canShare?.({ files })) {
+        status("File sharing is unavailable. Download the PNG instead.");
+        return;
+      }
+      await navigator.share({ files });
+    } catch (e) {
+      if (e.name !== "AbortError")
+        status("Could not share. Download the PNG instead.");
     }
   }
   function download() {
@@ -34,14 +60,12 @@ export default function Generate({ profile: p, record, active, setup }) {
   }
   return (
     <section className="panel" id="generatePanel" hidden={!active}>
-      <h2>Create a QR</h2>
       {!p ? (
         <button className="btn wide" onClick={setup}>
           Add an account first
         </button>
       ) : (
         <>
-          <p id="activeRecipient">Active account · {p.name}</p>
           <div className="generator-grid">
             <div>
               <div className="notice">
@@ -66,11 +90,28 @@ export default function Generate({ profile: p, record, active, setup }) {
                   Amount (NPR){display && " · display only"}
                   <input
                     id="amount"
+                    value={amount}
+                    onChange={(e) => setAmount(e.target.value)}
                     name="amount"
                     inputMode="decimal"
                     placeholder="0.00"
                   />
                 </label>
+                <div className="presets">
+                  {[100, 500, 1000, 2000].map((value) => (
+                    <button
+                      key={value}
+                      type="button"
+                      onClick={() => {
+                        setAmount(String(value));
+                        setQR(null);
+                        status("");
+                      }}
+                    >
+                      {value.toLocaleString("en-US")}
+                    </button>
+                  ))}
+                </div>
                 <label>
                   Remarks{display && " · display only"}
                   <input
@@ -89,7 +130,8 @@ export default function Generate({ profile: p, record, active, setup }) {
               </form>
             </div>
             <div>
-              <div className="preview">
+              <div className={qr ? "preview ready" : "preview"}>
+                {!qr && <QrCode aria-hidden="true" />}
                 <p>{p.name}</p>
                 <div className="big">
                   {display && "Requested "}NPR {qr?.amount || "—"}
@@ -117,8 +159,18 @@ export default function Generate({ profile: p, record, active, setup }) {
                 disabled={!qr}
                 onClick={download}
               >
-                Download QR PNG
+                <Download /> Download QR PNG
               </button>
+              {qr && navigator.share && (
+                <button
+                  type="button"
+                  className="btn wide share"
+                  onClick={share}
+                >
+                  <Share2 />
+                  Share QR
+                </button>
+              )}
             </div>
           </div>
         </>

@@ -14,106 +14,213 @@ function load() {
   } catch {}
   return { profiles: [], active: "", history: [] };
 }
+import {
+  LayoutGrid,
+  QrCode,
+  ScanLine,
+  History as Clock,
+  Wallet,
+  ArrowRight,
+  ChevronRight,
+  Plus,
+  ShieldCheck,
+  Download,
+  Menu,
+  Store,
+  Landmark,
+  UserRound,
+  Info,
+  Mail,
+  Layers,
+  ReceiptText,
+  Check,
+  X,
+  Sparkle,
+} from "lucide-react";
+import "./app.css";
 const tabs = [
-  ["Home", "Home", "⌂"],
-  ["Generate", "Create", "QR"],
-  ["Reader", "Scan", "SC"],
-  ["History", "History", "HI"],
-  ["Settings", "Accounts", "AC"],
+  ["Home", "Home", "Dashboard", LayoutGrid],
+  ["Generate", "Create", "Create QR", QrCode],
+  ["Reader", "Scan", "QR scanner", ScanLine],
+  ["History", "History", "QR history", Clock],
+  ["Settings", "Accounts", "Accounts", Wallet],
 ];
 function Navigation({ mobile, view, go }) {
-  return tabs.map(([key, label, icon], i) => (
+  return tabs.map(([key, label, title, Icon]) => (
     <button
       key={key}
       id={(mobile ? "nav" : "webNav") + key}
       aria-current={view === key.toLowerCase() ? "page" : undefined}
       onClick={() => go(key.toLowerCase())}
     >
-      {mobile ? (
-        <>
-          <span className="nav-ico">{icon}</span>
-          <span>{label}</span>
-        </>
-      ) : (
-        ["Home", "Generate QR", "QR Reader", "History", "Account settings"][i]
-      )}
+      <span>
+        <Icon />
+      </span>
+      {mobile ? label : title}
     </button>
   ));
 }
-function Home({ go, current }) {
+function Brand() {
   return (
-    <section className="panel app-home" id="homePanel">
-      <div className="home-hero">
-        <p className="eyebrow">pay profile.</p>
-        <h1>
-          Receive payments,
-          <br />
-          simply.
-        </h1>
-        <p className="hero-copy">Create a payment QR</p>
-        <div className="hero-actions">
-          <button
-            className="btn wide"
-            type="button"
-            id="homeCreate"
-            onClick={() => go(current ? "generate" : "settings")}
-          >
-            Create a payment QR
-          </button>
-          <button
-            className="btn secondary wide"
-            type="button"
-            id="homeScan"
-            onClick={() => go("reader")}
-          >
-            Scan a QR
+    <a className="brand" href="#home">
+      <span>
+        <QrCode size={25} strokeWidth={2.6} />
+      </span>
+      Pay Profile
+    </a>
+  );
+}
+function Links() {
+  return (
+    <>
+      <a href="about.html">
+        <Info />
+        About
+      </a>
+      <a href="services.html">
+        <Layers />
+        Services
+      </a>
+      <a href="contact.html">
+        <Mail />
+        Contact
+      </a>
+    </>
+  );
+}
+const networks = [
+  ["Fonepay", "Business QR", Store],
+  ["NepalPay", "Business QR", Landmark],
+  ["Personal", "Bank account", UserRound],
+];
+function Artwork() {
+  return (
+    <div className="art" aria-hidden="true">
+      <i />
+      <i />
+      <i />
+      <i />
+      <Sparkle />
+      <Sparkle />
+      <Sparkle />
+      <div className="glass" />
+      <div className="ticket">
+        <div>
+          <QrCode size={134} strokeWidth={1.75} />
+        </div>
+        <b />
+        <b />
+      </div>
+      <div className="seal">
+        <Check size={36} strokeWidth={3.5} />
+      </div>
+    </div>
+  );
+}
+function Home({ go, current, choose, items, network }) {
+  return (
+    <div id="homePanel">
+      <section className="hero">
+        <Artwork />
+        <div className="copy">
+          <span className="eyebrow">
+            <span />{" "}
+            {current ? network + " · " + current.name : "Payment QR generator"}
+          </span>
+          <h2>
+            Receive payments
+            <br />
+            with a QR code
+          </h2>
+          <div className="heroBtns">
+            <button
+              className="btn"
+              id="homeCreate"
+              onClick={() => go(current ? "generate" : "settings")}
+            >
+              <Plus />
+              Create QR
+            </button>
+            <button className="btn" id="homeScan" onClick={() => go("reader")}>
+              <ScanLine />
+              Scan QR
+            </button>
+          </div>
+        </div>
+      </section>
+      <section>
+        <div className="sectionHead">
+          <h2>Payment networks</h2>
+        </div>
+        <div className="networks">
+          {networks.map(([name, sub, Icon]) => (
+            <button key={name} onClick={() => choose(name)}>
+              <span className="badge">
+                <Icon />
+              </span>
+              <span>
+                <strong>{name}</strong>
+                <small>{sub}</small>
+              </span>
+              <ChevronRight />
+            </button>
+          ))}
+        </div>
+      </section>
+      <section>
+        <div className="sectionHead">
+          <h2>Recent QR codes</h2>
+          <button onClick={() => go("history")}>
+            View all <ArrowRight />
           </button>
         </div>
-      </div>
-      <div className="quick-grid">
-        <a className="quick-card" href="#generate">
-          <span className="quick-icon">QR</span>
-          <strong>Generate</strong>
-          <small>Create a QR</small>
-        </a>
-        <a className="quick-card" href="#reader">
-          <span className="quick-icon">SC</span>
-          <strong>Scan</strong>
-          <small>Add a business QR</small>
-        </a>
-        <a className="quick-card" href="#history">
-          <span className="quick-icon">HI</span>
-          <strong>History</strong>
-          <small>QR history</small>
-        </a>
-        <a className="quick-card" href="#settings">
-          <span className="quick-icon">AC</span>
-          <strong>Accounts</strong>
-          <small>Account settings</small>
-        </a>
-      </div>
-    </section>
+        <Rows items={items.slice(0, 3)} compact />
+      </section>
+    </div>
+  );
+}
+function Rows({ items, compact = false }) {
+  return (
+    <div className="rows" id="history">
+      {items.length ? (
+        items.map((x) => (
+          <div className="history-item" key={x.bill}>
+            <span className="badge">
+              <QrCode />
+            </span>
+            <span>
+              <strong>{x.remarks}</strong>
+              <small>{x.bill}</small>
+            </span>
+            <b>NPR {x.amount}</b>
+          </div>
+        ))
+      ) : (
+        <div className="empty">
+          <span>
+            <ReceiptText />
+          </span>
+          <div>
+            <strong>No QR codes yet</strong>
+            <p>
+              {compact
+                ? "Your recent QR codes will appear here."
+                : "Create a QR code to see it in this account’s history."}
+            </p>
+          </div>
+        </div>
+      )}
+    </div>
   );
 }
 function History({ items }) {
   return (
-    <section className="panel" id="historyPanel">
-      <h2>History</h2>
-      <p className="muted">
-        Recent QR codes for this account. Payments are not verified.
+    <section id="historyPanel">
+      <p>
+        QR codes generated for this account. This history does not confirm
+        payment.
       </p>
-      <div id="history">
-        {items.length
-          ? items.slice(0, 12).map((x) => (
-              <div key={x.bill} className="history-item">
-                <span>
-                  {x.remarks} · {x.bill}
-                </span>
-                <b>NPR {x.amount}</b>
-              </div>
-            ))
-          : "No QR generated for this account."}
-      </div>
+      <Rows items={items} />
     </section>
   );
 }
@@ -125,7 +232,8 @@ function App() {
   const [open, toggle] = useState(false);
   useEffect(() => {
     const close = (e) => {
-      if (!e.target.closest?.("#settingsMenuBtn")) toggle(false);
+      if (!e.composedPath().some((el) => el.id === "settingsMenuBtn"))
+        toggle(false);
     };
     const escape = (e) => {
       if (e.key === "Escape") toggle(false);
@@ -146,11 +254,7 @@ function App() {
     [warning, warn] = useState("");
   const profiles = data.profiles.filter((p) => networkOf(p) === network);
   const current = profiles.find((p) => p.id === data.active) || profiles[0];
-  const defaultView = matchMedia("(max-width:900px)").matches
-    ? "home"
-    : current
-      ? "generate"
-      : "settings";
+  const defaultView = "home";
   const [view, setView] = useState(() => route(defaultView));
   useEffect(() => {
     function change() {
@@ -174,13 +278,15 @@ function App() {
       );
     }
   }
-  function changeNetwork(e) {
-    const next = e.target.value,
-      p = data.profiles.find((x) => networkOf(x) === next);
+  function choose(next, stay = false) {
+    const p =
+      next === network
+        ? current
+        : data.profiles.find((x) => networkOf(x) === next);
     select(next);
     setEditing(false);
     commit({ ...data, active: p?.id || "" });
-    go(p ? "generate" : "settings");
+    if (!stay) go(p ? "generate" : "settings");
   }
   function save(p) {
     bump((v) => v + 1);
@@ -195,6 +301,7 @@ function App() {
   function manage(action) {
     if (action === "edit") {
       setEditing(!editing);
+      window.scrollTo(0, 0);
       return;
     }
     if (!confirm("Delete this account and its local history?")) return;
@@ -205,128 +312,116 @@ function App() {
       history: data.history.filter((x) => x.profile !== current.id),
     });
   }
+  const items = data.history.filter((x) => x.profile === current?.id);
+  const title = tabs.find(([key]) => key.toLowerCase() === view)[2];
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    toggle(false);
+    document.title = title + " · Pay Profile";
+  }, [view]);
+  const install = () => {
+    toggle(false);
+    window.dispatchEvent(new Event("pay-profile-install"));
+  };
   return (
     <>
-      <nav className="site-nav" aria-label="Primary navigation">
-        <a className="brand" href="index.html">
-          Pay Profile
-        </a>
-        <div className="site-nav-links">
-          <a href="index.html" aria-current="page">
-            Home
-          </a>
-          <a href="about.html">About</a>
-          <a href="services.html">Services</a>
-          <a href="contact.html">Contact</a>
-        </div>
-      </nav>
-
-      <header className="web-header">
-        <div>
-          <h1>Pay Profile</h1>
-          <p>Business &amp; Personal QR generator</p>
-        </div>
-        <span className="web-header-tag">Local QR studio</span>
-      </header>
-
-      <div className="app-shell">
-        <aside className="web-sidebar" aria-label="Workspace navigation">
+      <aside className="sidebar">
+        <Brand />
+        <nav aria-label="Workspace">
           <Navigation view={view} go={go} />
-        </aside>
-
-        <div className="app-topbar">
-          <span className="app-brand">pay profile.</span>
-          <span className="app-topbar-tag">Local QR studio</span>
+        </nav>
+        <div className="more">
+          <Links />
         </div>
-
-        <div className="network-setting">
-          <label className="network-title" htmlFor="networkSelect">
-            Payment network
-          </label>
-          <select
-            id="networkSelect"
-            name="networkSelect"
-            value={network}
-            onChange={changeNetwork}
-          >
-            <option value="Fonepay">Fonepay (Business QR)</option>
-            <option value="NepalPay">NepalPay (Business QR)</option>
-            <option value="Personal">Personal (Bank account)</option>
-          </select>
+        <div className="device">
+          <ShieldCheck />
+          <div>
+            <strong>Stored locally</strong>
+            <small>Accounts and QR history stay in this browser.</small>
+          </div>
         </div>
-
-        <div className="activebar saved-row">
-          <div className="nav-settings">
+      </aside>
+      <div className="workspace">
+        <header>
+          <Brand />
+          <h1>{title}</h1>
+          <div className="tools">
+            <button className="install" onClick={install}>
+              <Download />
+              Install app
+            </button>
             <button
-              type="button"
-              className="settings-btn"
               id="settingsMenuBtn"
-              aria-label="Settings"
-              aria-haspopup="true"
+              aria-label="More options"
               aria-expanded={open}
               onClick={() => toggle(!open)}
             >
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <circle cx="12" cy="12" r="3"></circle>
-                <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.55V21a2 2 0 0 1-4 0v-.09a1.7 1.7 0 0 0-1.11-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1.03H3a2 2 0 0 1 0-4h.09A1.7 1.7 0 0 0 4.64 8.86a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 0 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9a1.7 1.7 0 0 0 1.55 1H21a2 2 0 0 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"></path>
-              </svg>
+              {open ? <X /> : <Menu />}
             </button>
-            <div
-              className={open ? "settings-menu open" : "settings-menu"}
-              id="settingsMenu"
-              role="menu"
-              aria-label="Settings menu"
-            >
-              <a role="menuitem" href="#home">
-                Home
-              </a>
-              <a role="menuitem" href="#generate">
-                Generate QR
-              </a>
-              <a role="menuitem" href="#settings">
-                Account settings
-              </a>
-              <a role="menuitem" href="#reader">
-                QR Reader
-              </a>
-              <a role="menuitem" href="#history">
-                History
-              </a>
-            </div>
-          </div>
-          <label htmlFor="profiles">Saved account</label>
-          <select
-            id="profiles"
-            value={current?.id || ""}
-            onChange={(e) => {
-              setEditing(false);
-              commit({ ...data, active: e.target.value });
-            }}
-          >
-            {profiles.length ? (
-              profiles.map((p) => (
-                <option key={p.id} value={p.id}>
-                  {p.name}
-                </option>
-              ))
-            ) : (
-              <option value="">No accounts saved</option>
+            {open && (
+              <div id="settingsMenu" className="open">
+                <button onClick={install}>
+                  <Download />
+                  Install app
+                </button>
+                <button
+                  onClick={() => {
+                    toggle(false);
+                    go("settings");
+                  }}
+                >
+                  <Wallet />
+                  Manage accounts
+                </button>
+                <Links />
+              </div>
             )}
-          </select>
-        </div>
+          </div>
+        </header>
         <main>
+          {view !== "home" && <h1 className="mobileTitle">{title}</h1>}
+          {!["home", "reader"].includes(view) && (
+            <div className="selectors">
+              <label>
+                Payment network
+                <select
+                  id="networkSelect"
+                  value={network}
+                  onChange={(e) => choose(e.target.value, true)}
+                >
+                  {networks.map(([name]) => (
+                    <option key={name}>{name}</option>
+                  ))}
+                </select>
+              </label>
+              <label>
+                Saved account
+                <select
+                  id="profiles"
+                  disabled={!profiles.length}
+                  value={current?.id || ""}
+                  onChange={(e) => {
+                    setEditing(false);
+                    commit({ ...data, active: e.target.value });
+                  }}
+                >
+                  {profiles.length ? (
+                    profiles.map((p) => (
+                      <option key={p.id} value={p.id}>
+                        {p.name}
+                      </option>
+                    ))
+                  ) : (
+                    <option value="">No accounts</option>
+                  )}
+                </select>
+              </label>
+            </div>
+          )}
           {warning && <p role="alert">{warning}</p>}
-          {view === "home" && <Home go={go} current={current} />}
+          {view === "home" && (
+            <Home {...{ go, current, network, choose, items }} />
+          )}
           <Accounts
             key={[network, current?.id, editing, revision].join("-")}
             network={network}
@@ -347,8 +442,11 @@ function App() {
           />
           {view === "reader" && (
             <section className="panel" id="readerPanel">
-              <h2>Scan or upload</h2>
-              <p>Read a merchant QR. Images stay on this device.</p>
+              <h2>Read a merchant QR</h2>
+              <p>
+                Upload a photo, use the camera or paste QR text. Images stay on
+                this device.
+              </p>
               <Scanner active />
               <p className="small">
                 Verify ownership with the bank or payment network.
@@ -362,7 +460,7 @@ function App() {
           )}
         </main>
       </div>
-      <nav className="app-bottom-nav" aria-label="App navigation">
+      <nav className="bottom" aria-label="Mobile navigation">
         <Navigation mobile view={view} go={go} />
       </nav>
     </>

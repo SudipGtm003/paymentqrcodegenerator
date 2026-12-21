@@ -5,9 +5,10 @@
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#F4F7F3",
-  "theme_color": "#12392E",
+  "background_color": "#F7F8FC",
+  "theme_color": "#6046ea",
   "icons": [
+    { "src":"icons/mark.svg","sizes":"any","type":"image/svg+xml" },
     { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
   ]
