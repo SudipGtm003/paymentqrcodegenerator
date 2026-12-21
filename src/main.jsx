@@ -385,7 +385,7 @@ function App({ data, commit, status, accountMenu, warning, user }) {
             manage={manage}
           />
           <Generate
-            key={[network, JSON.stringify(current), revision].join("-")}
+            key={[network, JSON.stringify(current, current ? Object.keys(current).sort() : undefined), revision].join("-")}
             active={generator}
             mobile={mobile}
             network={network}
