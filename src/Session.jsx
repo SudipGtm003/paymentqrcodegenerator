@@ -27,6 +27,16 @@ const app = initializeApp({
 });
 const auth = initializeAuth(app, { persistence: browserSessionPersistence });
 const store = "payProfile.manual.v1";
+const guestMode = "payProfile.guestMode";
+function rememberedGuest() {
+  try { return localStorage.getItem(guestMode) === "1"; } catch { return false; }
+}
+function rememberGuest(enabled) {
+  try {
+    if (enabled) localStorage.setItem(guestMode, "1");
+    else localStorage.removeItem(guestMode);
+  } catch {}
+}
 function local() {
   try {
     const data = JSON.parse(localStorage.getItem(store));
@@ -50,14 +60,17 @@ function Gate({ children }) {
 }
 export default function Session({ View }) {
   const [user, setUser] = useState(undefined),
-    [guest, setGuest] = useState(false),
+    [guest, setGuest] = useState(rememberedGuest),
     [busy, setBusy] = useState(false),
     [issue, error] = useState("");
   useEffect(
     () =>
       onAuthStateChanged(auth, (u) => {
         setUser(u);
-        setGuest(false);
+        if (u) {
+          rememberGuest(false);
+          setGuest(false);
+        }
         setBusy(false);
       }),
     [],
@@ -83,11 +96,12 @@ export default function Session({ View }) {
   }
   async function leave() {
     if (user) await signOut(auth);
+    rememberGuest(false);
     setGuest(false);
     error("");
     location.hash = "home";
   }
-  if (user || guest)
+  if (user || (user === null && guest))
     return <Workspace key={user?.uid || "guest"} {...{ View, user, leave }} />;
   return (
     <Gate>
@@ -124,7 +138,7 @@ export default function Session({ View }) {
             Automatically sync saved bank and merchant details and your last 100
             QR records across devices with Firebase.
           </small>
-          <button disabled={busy} onClick={() => setGuest(true)}>
+          <button disabled={busy} onClick={() => { rememberGuest(true); setGuest(true); }}>
             <UserRound />
             Continue as guest
           </button>
