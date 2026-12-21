@@ -273,20 +273,7 @@
   color: var(--primary);
   font-weight: 800;
 }
-#navReader span {
-  background: linear-gradient(145deg, #009e7e, #006b59);
-  color: white;
-  border-radius: 50%;
-  width: 61px;
-  height: 61px;
-  border: 4px solid white;
-  box-shadow: 0 5px 14px #005f512c;
-  margin-top: -30px;
-}
-#navReader svg {
-  width: 28px;
-  height: 28px;
-}
+
 .accountSheet {
   position: fixed;
   inset: auto 0 0;
@@ -496,9 +483,9 @@
   overflow: visible;
 }
 .wallet .bottom #navGenerate > span {
-  width: 58px;
-  height: 58px;
-  margin-top: -30px;
+  width: 64px;
+  height: 64px;
+  margin-top: -34px;
   border-radius: 50%;
   background: #007564;
   color: #fff;
