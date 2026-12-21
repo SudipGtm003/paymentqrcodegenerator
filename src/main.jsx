@@ -328,7 +328,7 @@ function App({ data, commit, status, accountMenu, warning, user }) {
                   <Download />
                   Install app
                 </button>
-                <button
+                {!mobile && <button
                   onClick={() => {
                     toggle(false);
                     go("settings");
@@ -336,8 +336,11 @@ function App({ data, commit, status, accountMenu, warning, user }) {
                 >
                   <Wallet />
                   Manage accounts
-                </button>
-                <Links />
+                </button>}
+                {mobile ? <>
+                  <a href="about.html"><Info /> About</a>
+                  <a href="contact.html"><Mail /> Contact</a>
+                </> : <Links />}
               </div>
             )}
           </div>
