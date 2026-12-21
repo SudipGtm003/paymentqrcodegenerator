@@ -246,3 +246,14 @@ body.app-page{background:var(--pp-bg);color:var(--pp-text)}
   .app-page .site-footer{padding-bottom:22px}
   .app-page .install-banner{bottom:12px;max-width:520px;border-radius:16px;border-color:#d6e6e1}
 }
+
+[hidden] { display:none !important }
+.app-page .preview canvas { width:100%; height:auto; background:white }
+.app-page .generator-grid > *, .app-page .saved-row > *, .app-page main { min-width:0 }
+.app-page .panel { overflow-wrap:anywhere }
+.app-page .app-home::before,.app-page .app-home::after {pointer-events:none}
+.app-page .app-bottom-nav {padding-bottom:env(safe-area-inset-bottom)}
+@media (max-width:900px) {
+ .app-page input,.app-page select,.app-page textarea {font-size:16px}
+ .app-page .saved-row {grid-template-columns:auto minmax(0,1fr)}
+}

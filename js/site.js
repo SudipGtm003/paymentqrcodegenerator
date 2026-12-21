@@ -1,4 +1,5 @@
 ﻿(function(){
+  if(document.body.classList.contains("app-page"))return;
   var btn=document.getElementById('settingsMenuBtn');
   var menu=document.getElementById('settingsMenu');
   if(!btn||!menu) return;
