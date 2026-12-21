@@ -194,7 +194,8 @@ export default function Accounts({
       <div className="section" id="manage" hidden={!current}>
         <h2>Manage selected account</h2>
         <p>
-          Details are stored in plain browser storage. Use a trusted device.
+          Guest data stays in this browser. Signed-in accounts sync to Firebase.
+          Never enter PINs or passwords.
         </p>
         <div className="actions">
           <button

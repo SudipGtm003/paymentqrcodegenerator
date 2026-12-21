@@ -1,0 +1,138 @@
+.welcome {
+  min-height: 94svh;
+  display: grid;
+  place-items: center;
+  padding: 22px;
+  background: radial-gradient(ellipse at 50% 10%, var(--soft), transparent 75%);
+}
+.welcome section {
+  max-width: 436px;
+  padding: clamp(22px, 5vw, 42px);
+  background: var(--surface);
+  text-align: center;
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  box-shadow: 0 20px 70px #12346412;
+}
+.welcome h1 {
+  font-size: 30px;
+  letter-spacing: -0.055em;
+  margin: 16px auto 6px;
+}
+.welcome p,
+.welcome small {
+  color: var(--sub);
+  display: block;
+}
+.welcome small {
+  font-size: 12px;
+  line-height: 1.65;
+  margin: 10px auto 0;
+}
+.welcome button,
+.appMark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-radius: 12px;
+  background: var(--soft);
+  color: var(--primary);
+  width: 100%;
+  min-height: 48px;
+  margin: 26px auto 0;
+}
+.appMark {
+  background: var(--primary);
+  color: white;
+  width: 64px;
+  height: 64px;
+  border-radius: 20px;
+  margin: 0 auto;
+}
+.appMark svg {
+  width: 38px;
+  height: 38px;
+}
+.welcome .googleLogin {
+  background: white;
+  color: #172037;
+  border: 1px solid #cbd4e2;
+  box-shadow: 0 3px 6px #10204a0a;
+}
+.welcome button:hover {
+  box-shadow: 0 0 0 2px var(--primary);
+}
+.welcome [role="alert"],
+.syncWarning {
+  margin-top: 20px;
+  padding: 12px;
+  background: #fff0e6;
+  color: #913800;
+  border-radius: 12px;
+}
+.syncWarning,
+.saving {
+  position: fixed;
+  top: 68px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  max-width: 90vw;
+  width: max-content;
+  box-shadow: 0 4px 18px #0013291a;
+}
+.saving {
+  background: var(--ink);
+  color: var(--surface);
+  padding: 12px 22px;
+  border-radius: 30px;
+}
+.open .identity {
+  overflow-wrap: anywhere;
+  display: block;
+  color: var(--sub);
+  font-size: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.syncState {
+  font-size: 12px;
+  font-weight: 700;
+}
+.desk .syncState {
+  color: var(--positive);
+}
+@media (max-width: 1100px) {
+  .desk .today {
+    display: none;
+  }
+  .desk .tools {
+    margin-left: auto;
+  }
+}
+@media (max-width: 900px) {
+  .welcome {
+    --primary: #007564;
+    --soft: #e2f7ef;
+  }
+  .welcome section {
+    border-radius: 22px;
+  }
+  .wallet .syncState {
+    font-size: 11px;
+  }
+}
+@media (max-width: 365px) {
+  .wallet header {
+    padding-inline: 10px;
+  }
+  .wallet .brand {
+    font-size: 16px;
+  }
+  .wallet .tools {
+    gap: 5px;
+  }
+  .wallet header h1 {
+    font-size: 15px;
+  }
+}

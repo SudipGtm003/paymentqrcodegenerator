@@ -5,15 +5,8 @@ import Accounts from "./Accounts.jsx";
 import Generate from "./Generate.jsx";
 import Scanner from "./Scanner.jsx";
 
-const store = "payProfile.manual.v1";
-function load() {
-  try {
-    const data = JSON.parse(localStorage.getItem(store));
-    if (Array.isArray(data?.profiles) && Array.isArray(data.history))
-      return data;
-  } catch {}
-  return { profiles: [], active: "", history: [] };
-}
+import Session from "./Session.jsx";
+import "./session.css";
 import {
   LayoutGrid,
   QrCode,
@@ -102,7 +95,7 @@ function route(fallback) {
   return tabs.some(([k]) => k.toLowerCase() === hash) ? hash : fallback;
 }
 const screenSize = matchMedia("(max-width:900px)");
-function App() {
+function App({ data, commit, status, accountMenu, warning, user }) {
   const [mobile, resize] = useState(screenSize.matches);
   useEffect(() => {
     const sync = () => resize(screenSize.matches);
@@ -131,7 +124,7 @@ function App() {
       document.removeEventListener("keydown", escape);
     };
   }, []);
-  const [data, setData] = useState(load);
+
   const [network, select] = useState(() =>
     networkOf(data.profiles.find((p) => p.id === data.active) || {}),
   );
@@ -141,8 +134,7 @@ function App() {
     setDraft(fields?.amount !== undefined ? { ...fields, network } : null);
     go("settings");
   }
-  const [editing, setEditing] = useState(false),
-    [warning, warn] = useState("");
+  const [editing, setEditing] = useState(false);
   const profiles = data.profiles.filter((p) => networkOf(p) === network);
   const current = profiles.find((p) => p.id === data.active) || profiles[0];
   const defaultView = "home";
@@ -159,17 +151,6 @@ function App() {
     setView(next);
     location.hash = next;
   }
-  function commit(next) {
-    setData(next);
-    try {
-      localStorage.setItem(store, JSON.stringify(next));
-      warn("");
-    } catch {
-      warn(
-        "Storage unavailable. Changes will be lost when you close this page.",
-      );
-    }
-  }
   function choose(next, stay = false) {
     setDraft(null);
     const p =
@@ -181,13 +162,14 @@ function App() {
     commit({ ...data, active: p?.id || "" });
     if (!stay) go(p ? "generate" : "settings");
   }
-  function save(p) {
-    bump((v) => v + 1);
-    commit({
+  async function save(p) {
+    const saved = await commit({
       ...data,
       profiles: [...data.profiles.filter((x) => x.id !== p.id), p],
       active: p.id,
     });
+    if (!saved) return;
+    bump((v) => v + 1);
     setEditing(false);
     go(mobile ? "generate" : "home");
   }
@@ -197,7 +179,7 @@ function App() {
       window.scrollTo(0, 0);
       return;
     }
-    if (!confirm("Delete this account and its local history?")) return;
+    if (!confirm("Delete this account and its QR history?")) return;
     setEditing(false);
     commit({
       profiles: data.profiles.filter((p) => p !== current),
@@ -272,8 +254,12 @@ function App() {
           <div className="device">
             <ShieldCheck />
             <div>
-              <strong>Stored locally</strong>
-              <small>Accounts and QR history stay in this browser.</small>
+              <strong>{user ? status : "Stored locally"}</strong>
+              <small>
+                {user
+                  ? "Accounts and history sync with Google sign-in."
+                  : "Accounts and QR history stay in this browser."}
+              </small>
             </div>
           </div>
         </aside>
@@ -311,6 +297,9 @@ function App() {
             </>
           )}
           <div className="tools">
+            <span className="syncState" role="status">
+              {status}
+            </span>
             {!mobile && (
               <button className="install" onClick={install}>
                 <Download />
@@ -337,6 +326,7 @@ function App() {
             </button>
             {open && (
               <div id="settingsMenu" className="open">
+                {accountMenu}
                 <button onClick={install}>
                   <Download />
                   Install app
@@ -356,7 +346,11 @@ function App() {
           </div>
         </header>
         <main>
-          {warning && <p role="alert">{warning}</p>}
+          {warning && (
+            <p className="syncWarning" role="alert">
+              {warning}
+            </p>
+          )}
           {!mobile && (
             <div className="pageTitle between">
               <h1>{dashboard ? "Payment overview" : title}</h1>
@@ -380,7 +374,9 @@ function App() {
           )}
           {(view === "settings" || (mobile && view === "history")) && selectors}
           <Accounts
-            key={[network, current?.id, editing, revision].join("-")}
+            key={[network, JSON.stringify(current), editing, revision].join(
+              "-",
+            )}
             network={network}
             current={current}
             active={view === "settings"}
@@ -389,7 +385,7 @@ function App() {
             manage={manage}
           />
           <Generate
-            key={[network, current?.id, revision].join("-")}
+            key={[network, JSON.stringify(current), revision].join("-")}
             active={generator}
             mobile={mobile}
             network={network}
@@ -439,4 +435,4 @@ function App() {
     </div>
   );
 }
-createRoot(document.getElementById("root")).render(<App />);
+createRoot(document.getElementById("root")).render(<Session View={App} />);

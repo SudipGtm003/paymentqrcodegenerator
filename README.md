@@ -35,7 +35,11 @@ The preview uses http://127.0.0.1:8080. Restart after editing. For static hostin
 
 ## Data and compatibility
 
-Profiles and up to 100 history entries use the existing payProfile.manual.v1 localStorage key. They stay in plain text in the browser. Use a trusted device. Changing protocol, hostname, port, browser or device gives a separate store. No account sync is included.
+Guest mode keeps profiles and up to 100 QR records in plain text on this browser under payProfile.manual.v1. Use a trusted device. Guest data stays separate until you choose Import guest data and confirm the destination. Guest copies remain on the device.
+
+Google sign-in uses a per-tab session. The production origin is https://pay-profile.vercel.app. Online changes sync automatically with the signed-in user's Firestore document at wallets/{uid}. Only Google-authenticated owners can access their own document. Up to 100 profiles and 100 QR entries sync, including bank identifiers, static QR details, amounts and remarks. Never enter PINs, passwords or OTPs. Offline cloud saves require a manual retry. The theme is per device.
+
+For your own deployment, replace the public Firebase web configuration in src/Session.jsx, enable Google sign-in, authorize your host in Firebase Authentication and publish firestore.rules to your default Firestore database. Never include service account credentials in the client. Use guest mode for LAN previews.
 
 - Fonepay allows verified manual details or a static QR. NepalPay requires the original static QR. Select the network before importing.
 - Dynamic merchant QRs can be inspected but cannot be saved as templates.

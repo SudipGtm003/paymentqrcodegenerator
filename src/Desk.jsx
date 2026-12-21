@@ -122,8 +122,7 @@ export function Ledger({ data, go, compact = false }) {
       {!compact && (
         <p className="caption">
           Showing {rows.length} of {data.history.length} saved QR records.
-          History stores the last 100 QR codes on this device and does not
-          confirm payment.
+          History stores the last 100 QR codes and does not confirm payment.
         </p>
       )}
     </section>
