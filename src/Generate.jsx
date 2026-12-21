@@ -1,7 +1,25 @@
-import { QrCode, Share2, Download } from "lucide-react";
-import { useState, useRef } from "react";
+import {
+  QrCode,
+  Share2,
+  Download,
+  Plus,
+  ArrowLeft,
+  Scan,
+  ShieldCheck,
+} from "lucide-react";
+import { useState, useRef, useEffect } from "react";
 import { drawQR, randomHex, buildPayload } from "./payment.js";
-export default function Generate({ profile: p, record, active, setup }) {
+export default function Generate({
+  profile: p,
+  record,
+  active,
+  setup,
+  mobile,
+  selectors,
+  network,
+  draft,
+  clearDraft,
+}) {
   const [qr, setQR] = useState(null),
     [msg, status] = useState("");
   const canvas = useRef();
@@ -19,11 +37,11 @@ export default function Generate({ profile: p, record, active, setup }) {
       );
       drawQR(canvas.current, result.payload);
       setQR(result);
-      if (matchMedia("(max-width:620px)").matches)
+      if (mobile)
         requestAnimationFrame(() =>
           canvas.current
             ?.closest(".preview")
-            .scrollIntoView({ block: "start" }),
+            .scrollIntoView({ block: "center" }),
         );
       const { amount, remarks, bill } = result;
       record({ profile: p.id, amount, remarks, bill });
@@ -33,7 +51,14 @@ export default function Generate({ profile: p, record, active, setup }) {
       status(e.message);
     }
   }
-  const [amount, setAmount] = useState("");
+  const [amount, setAmount] = useState(draft?.amount || "");
+  const [remarks, setRemarks] = useState(draft?.remarks || "");
+  useEffect(() => {
+    if (active && draft && p) clearDraft();
+  }, [active, draft, p, clearDraft]);
+  function addAccount() {
+    setup(!p ? { amount, remarks } : null);
+  }
   async function share() {
     const blob = await new Promise((resolve) => canvas.current.toBlob(resolve));
     if (!blob) {
@@ -58,123 +83,193 @@ export default function Generate({ profile: p, record, active, setup }) {
     a.download = qr.bill + ".png";
     a.click();
   }
+  const hint = display
+    ? "Sanima shares account details only. Enter amount and remarks in the payment app."
+    : personal
+      ? "Global IME auto-fill varies by payment app."
+      : p?.network === "NepalPay"
+        ? "Live NepalPay compatibility is unverified. Check all details."
+        : "Verify the recipient and amount before paying.";
+  const editing = !mobile || !qr;
   return (
-    <section className="panel" id="generatePanel" hidden={!active}>
-      {!p ? (
-        <button className="btn wide" onClick={setup}>
-          Add an account first
-        </button>
-      ) : (
-        <>
-          <div className="generator-grid">
-            <div>
-              <div className="notice">
-                {display
-                  ? "Sanima shares account details only. Enter amount and remarks manually in the payment app."
-                  : personal
-                    ? "Global IME auto-fill varies by payment app."
-                    : p.network === "NepalPay"
-                      ? "Live NepalPay compatibility remains unverified. Check all details."
-                      : "Check the amount and recipient before paying."}{" "}
-                QR history does not confirm payment.
-              </div>
-              <form
-                id="paymentForm"
-                onSubmit={generate}
-                onInput={() => {
-                  setQR(null);
-                  status("");
-                }}
-              >
-                <label>
-                  Amount (NPR){display && " · display only"}
+    <section id="generatePanel" hidden={!active}>
+      <section className="panel composer" hidden={!editing}>
+        {!mobile && (
+          <div className="between">
+            <h2>Create payment QR</h2>
+            <button className="link" id="homeCreate" onClick={addAccount}>
+              <Plus />
+              Add account
+            </button>
+          </div>
+        )}
+        {selectors}
+        {!p && mobile ? (
+          <button id="addFirst" className="btn wide" onClick={addAccount}>
+            <Plus />
+            Add {network} account
+          </button>
+        ) : (
+          <>
+            <form
+              id="paymentForm"
+              onSubmit={
+                p
+                  ? generate
+                  : (e) => {
+                      e.preventDefault();
+                      addAccount();
+                    }
+              }
+              onInput={() => {
+                setQR(null);
+                status("");
+              }}
+            >
+              <label className="amountLabel">
+                Amount{display && " (display only)"}
+                <span className="money">
+                  <b>NPR</b>
                   <input
                     id="amount"
+                    autoComplete="off"
                     value={amount}
                     onChange={(e) => setAmount(e.target.value)}
-                    name="amount"
                     inputMode="decimal"
+                    name="amount"
                     placeholder="0.00"
+                    maxLength={13}
                   />
-                </label>
-                <div className="presets">
-                  {[100, 500, 1000, 2000].map((value) => (
-                    <button
-                      key={value}
-                      type="button"
-                      onClick={() => {
-                        setAmount(String(value));
-                        setQR(null);
-                        status("");
-                      }}
-                    >
-                      {value.toLocaleString("en-US")}
-                    </button>
-                  ))}
-                </div>
-                <label>
-                  Remarks{display && " · display only"}
-                  <input
-                    id="remarks"
-                    name="remarks"
-                    maxLength={25}
-                    placeholder="e.g. bag"
-                  />
-                </label>
-                <p className="small">
-                  1–25 English letters, digits, spaces or hyphens.
-                </p>
+                </span>
+              </label>
+              <div className="presets">
+                {[100, 500, 1000, 2000].map((value) => (
+                  <button
+                    type="button"
+                    key={value}
+                    aria-pressed={amount === String(value)}
+                    onClick={() => {
+                      setAmount(String(value));
+                      setQR(null);
+                      status("");
+                    }}
+                  >
+                    {value.toLocaleString("en-US")}
+                  </button>
+                ))}
+              </div>
+              <label>
+                Remarks{display && " (display only)"}
+                <input
+                  name="remarks"
+                  value={remarks}
+                  onChange={(e) => setRemarks(e.target.value)}
+                  id="remarks"
+                  maxLength="25"
+                  placeholder="e.g. Order 1024"
+                  autoComplete="off"
+                />
+              </label>
+              <small>Up to 25 letters, digits, spaces or hyphens.</small>
+              {p ? (
                 <button className="btn wide" id="generate">
+                  <QrCode />
                   Generate {display && "account "}QR
                 </button>
-              </form>
-            </div>
-            <div>
-              <div className={qr ? "preview ready" : "preview"}>
-                {!qr && <QrCode aria-hidden="true" />}
-                <p>{p.name}</p>
-                <div className="big">
-                  {display && "Requested "}NPR {qr?.amount || "—"}
-                </div>
-                <p>{qr?.remarks}</p>
-                <canvas
-                  id="qrCanvas"
-                  ref={canvas}
-                  hidden={!qr}
-                  aria-label="Generated QR"
-                />
-                {qr && (
-                  <p className="small">
-                    {personal ? "Local reference (not encoded)" : "Bill"} ·{" "}
-                    {qr.bill}
-                  </p>
-                )}
-                <p id="paymentStatus" role="status">
-                  {msg}
-                </p>
+              ) : (
+                <button className="btn wide" type="button" onClick={addAccount}>
+                  <Plus />
+                  Set up {network} to continue
+                </button>
+              )}
+            </form>
+            {mobile && <p className="caption">{hint}</p>}
+          </>
+        )}
+        {!qr && msg && <p role="alert">{msg}</p>}
+      </section>
+      <section className="panel result" hidden={mobile && !qr}>
+        <div className="between">
+          <h2>{mobile ? "Your QR code" : "QR preview"}</h2>
+          {mobile ? (
+            <button
+              className="link"
+              onClick={() => {
+                setQR(null);
+                status("");
+                window.scrollTo(0, 0);
+              }}
+            >
+              <ArrowLeft /> Edit
+            </button>
+          ) : (
+            <span className="tag">{network}</span>
+          )}
+        </div>
+        <div className={qr ? "preview ready" : "preview"}>
+          {!qr && (
+            <>
+              <div className="placeholder">
+                <Scan />
+                <QrCode />
               </div>
+              <strong>Your QR will appear here</strong>
+              <small>
+                {p
+                  ? "Enter an amount and remarks to generate a QR."
+                  : "Add a receiving account to get started."}
+              </small>
+            </>
+          )}
+          <canvas
+            id="qrCanvas"
+            hidden={!qr}
+            ref={canvas}
+            aria-label="Generated QR"
+          />
+          {qr && (
+            <>
+              <b className="total">
+                {display && "Requested "}NPR {qr.amount}
+              </b>
+              <strong>{p.name}</strong>
+              <p>{qr.remarks}</p>
+              <small>
+                {personal ? "Local reference" : "Bill"} · {qr.bill}
+              </small>
+            </>
+          )}
+        </div>
+        {qr && (
+          <>
+            <p id="paymentStatus" role="status">
+              {msg}
+            </p>
+            <div className="qrActions">
               <button
-                className="btn secondary wide"
                 id="download"
-                disabled={!qr}
+                className="btn secondary"
                 onClick={download}
               >
-                <Download /> Download QR PNG
+                <Download />
+                Download PNG
               </button>
-              {qr && navigator.share && (
-                <button
-                  type="button"
-                  className="btn wide share"
-                  onClick={share}
-                >
-                  <Share2 />
-                  Share QR
+              {mobile && navigator.share && (
+                <button className="btn" onClick={share}>
+                  <Share2 /> Share QR
                 </button>
               )}
             </div>
-          </div>
-        </>
-      )}
+          </>
+        )}
+        {!qr && (
+          <p className="caption">
+            <ShieldCheck />
+            Generated locally on this device
+          </p>
+        )}
+        {(!mobile || qr) && <small>{hint}</small>}
+      </section>
     </section>
   );
 }

@@ -20,9 +20,7 @@ import {
   ScanLine,
   History as Clock,
   Wallet,
-  ArrowRight,
   ChevronRight,
-  Plus,
   ShieldCheck,
   Download,
   Menu,
@@ -32,12 +30,15 @@ import {
   Info,
   Mail,
   Layers,
-  ReceiptText,
-  Check,
   X,
-  Sparkle,
+  CalendarDays,
+  ArrowLeft,
 } from "lucide-react";
 import "./app.css";
+import WalletHome, { WalletRows } from "./Wallet.jsx";
+import { Metrics, Ledger } from "./Desk.jsx";
+import "./desk.css";
+import "./wallet.css";
 const tabs = [
   ["Home", "Home", "Dashboard", LayoutGrid],
   ["Generate", "Create", "Create QR", QrCode],
@@ -93,142 +94,24 @@ const networks = [
   ["NepalPay", "Business QR", Landmark],
   ["Personal", "Bank account", UserRound],
 ];
-function Artwork() {
-  return (
-    <div className="art" aria-hidden="true">
-      <i />
-      <i />
-      <i />
-      <i />
-      <Sparkle />
-      <Sparkle />
-      <Sparkle />
-      <div className="glass" />
-      <div className="ticket">
-        <div>
-          <QrCode size={134} strokeWidth={1.75} />
-        </div>
-        <b />
-        <b />
-      </div>
-      <div className="seal">
-        <Check size={36} strokeWidth={3.5} />
-      </div>
-    </div>
-  );
-}
-function Home({ go, current, choose, items, network }) {
-  return (
-    <div id="homePanel">
-      <section className="hero">
-        <Artwork />
-        <div className="copy">
-          <span className="eyebrow">
-            <span />{" "}
-            {current ? network + " · " + current.name : "Payment QR generator"}
-          </span>
-          <h2>
-            Receive payments
-            <br />
-            with a QR code
-          </h2>
-          <div className="heroBtns">
-            <button
-              className="btn"
-              id="homeCreate"
-              onClick={() => go(current ? "generate" : "settings")}
-            >
-              <Plus />
-              Create QR
-            </button>
-            <button className="btn" id="homeScan" onClick={() => go("reader")}>
-              <ScanLine />
-              Scan QR
-            </button>
-          </div>
-        </div>
-      </section>
-      <section>
-        <div className="sectionHead">
-          <h2>Payment networks</h2>
-        </div>
-        <div className="networks">
-          {networks.map(([name, sub, Icon]) => (
-            <button key={name} onClick={() => choose(name)}>
-              <span className="badge">
-                <Icon />
-              </span>
-              <span>
-                <strong>{name}</strong>
-                <small>{sub}</small>
-              </span>
-              <ChevronRight />
-            </button>
-          ))}
-        </div>
-      </section>
-      <section>
-        <div className="sectionHead">
-          <h2>Recent QR codes</h2>
-          <button onClick={() => go("history")}>
-            View all <ArrowRight />
-          </button>
-        </div>
-        <Rows items={items.slice(0, 3)} compact />
-      </section>
-    </div>
-  );
-}
-function Rows({ items, compact = false }) {
-  return (
-    <div className="rows" id="history">
-      {items.length ? (
-        items.map((x) => (
-          <div className="history-item" key={x.bill}>
-            <span className="badge">
-              <QrCode />
-            </span>
-            <span>
-              <strong>{x.remarks}</strong>
-              <small>{x.bill}</small>
-            </span>
-            <b>NPR {x.amount}</b>
-          </div>
-        ))
-      ) : (
-        <div className="empty">
-          <span>
-            <ReceiptText />
-          </span>
-          <div>
-            <strong>No QR codes yet</strong>
-            <p>
-              {compact
-                ? "Your recent QR codes will appear here."
-                : "Create a QR code to see it in this account’s history."}
-            </p>
-          </div>
-        </div>
-      )}
-    </div>
-  );
-}
-function History({ items }) {
-  return (
-    <section id="historyPanel">
-      <p>
-        QR codes generated for this account. This history does not confirm
-        payment.
-      </p>
-      <Rows items={items} />
-    </section>
-  );
-}
 function route(fallback) {
   const hash = location.hash.slice(1);
   return tabs.some(([k]) => k.toLowerCase() === hash) ? hash : fallback;
 }
+const screenSize = matchMedia("(max-width:900px)");
 function App() {
+  const [mobile, resize] = useState(screenSize.matches);
+  useEffect(() => {
+    const sync = () => resize(screenSize.matches);
+    screenSize.addEventListener("change", sync);
+    return () => screenSize.removeEventListener("change", sync);
+  }, []);
+  function switchAccount(p) {
+    setDraft(null);
+    select(networkOf(p));
+    setEditing(false);
+    commit({ ...data, active: p.id });
+  }
   const [open, toggle] = useState(false);
   useEffect(() => {
     const close = (e) => {
@@ -250,6 +133,11 @@ function App() {
     networkOf(data.profiles.find((p) => p.id === data.active) || {}),
   );
   const [revision, bump] = useState(0);
+  const [draft, setDraft] = useState(null);
+  function setup(fields) {
+    setDraft(fields?.amount !== undefined ? { ...fields, network } : null);
+    go("settings");
+  }
   const [editing, setEditing] = useState(false),
     [warning, warn] = useState("");
   const profiles = data.profiles.filter((p) => networkOf(p) === network);
@@ -264,6 +152,7 @@ function App() {
     return () => window.removeEventListener("hashchange", change);
   }, [defaultView]);
   function go(next) {
+    if (next === "generate" && mobile) bump((n) => n + 1);
     setView(next);
     location.hash = next;
   }
@@ -279,6 +168,7 @@ function App() {
     }
   }
   function choose(next, stay = false) {
+    setDraft(null);
     const p =
       next === network
         ? current
@@ -296,7 +186,7 @@ function App() {
       active: p.id,
     });
     setEditing(false);
-    go("generate");
+    go(mobile ? "generate" : "home");
   }
   function manage(action) {
     if (action === "edit") {
@@ -314,6 +204,8 @@ function App() {
   }
   const items = data.history.filter((x) => x.profile === current?.id);
   const title = tabs.find(([key]) => key.toLowerCase() === view)[2];
+  const dashboard = !mobile && view === "home";
+  const generator = dashboard || view === "generate";
   useEffect(() => {
     window.scrollTo(0, 0);
     toggle(false);
@@ -323,33 +215,105 @@ function App() {
     toggle(false);
     window.dispatchEvent(new Event("pay-profile-install"));
   };
+  const selectors = (
+    <div className="selectors">
+      <label>
+        Payment network
+        <select
+          id="networkSelect"
+          value={network}
+          onChange={(e) => choose(e.target.value, true)}
+        >
+          {networks.map(([name]) => (
+            <option key={name}>{name}</option>
+          ))}
+        </select>
+      </label>
+      <label>
+        Saved account
+        <select
+          id="profiles"
+          disabled={!profiles.length}
+          value={current?.id || ""}
+          onChange={(e) => {
+            setEditing(false);
+            commit({ ...data, active: e.target.value });
+          }}
+        >
+          {profiles.length ? (
+            profiles.map((p) => (
+              <option key={p.id} value={p.id}>
+                {p.name}
+              </option>
+            ))
+          ) : (
+            <option value="">No accounts</option>
+          )}
+        </select>
+      </label>
+    </div>
+  );
   return (
-    <>
-      <aside className="sidebar">
-        <Brand />
-        <nav aria-label="Workspace">
-          <Navigation view={view} go={go} />
-        </nav>
-        <div className="more">
-          <Links />
-        </div>
-        <div className="device">
-          <ShieldCheck />
-          <div>
-            <strong>Stored locally</strong>
-            <small>Accounts and QR history stay in this browser.</small>
+    <div className={mobile ? "wallet" : "desk"}>
+      {!mobile && (
+        <aside className="sidebar">
+          <Brand />
+          <small>WORKSPACE</small>
+          <nav aria-label="Workspace">
+            <Navigation view={view} go={go} />
+          </nav>
+          <div className="more">
+            <small>RESOURCES</small>
+            <Links />
           </div>
-        </div>
-      </aside>
+          <div className="device">
+            <ShieldCheck />
+            <div>
+              <strong>Stored locally</strong>
+              <small>Accounts and QR history stay in this browser.</small>
+            </div>
+          </div>
+        </aside>
+      )}
       <div className="workspace">
         <header>
-          <Brand />
-          <h1>{title}</h1>
+          {mobile ? (
+            view === "home" ? (
+              <Brand />
+            ) : (
+              <>
+                <button
+                  className="back"
+                  aria-label="Home"
+                  onClick={() => go("home")}
+                >
+                  <ArrowLeft />
+                </button>
+                <h1>{title}</h1>
+              </>
+            )
+          ) : (
+            <>
+              <div className="crumb">
+                Workspace
+                <ChevronRight />
+                <strong>{title}</strong>
+              </div>
+              <div className="today">
+                <CalendarDays />
+                {new Intl.DateTimeFormat("en-GB", {
+                  dateStyle: "medium",
+                }).format(new Date())}
+              </div>
+            </>
+          )}
           <div className="tools">
-            <button className="install" onClick={install}>
-              <Download />
-              Install app
-            </button>
+            {!mobile && (
+              <button className="install" onClick={install}>
+                <Download />
+                Install app
+              </button>
+            )}
             <button
               id="settingsMenuBtn"
               aria-label="More options"
@@ -379,49 +343,29 @@ function App() {
           </div>
         </header>
         <main>
-          {view !== "home" && <h1 className="mobileTitle">{title}</h1>}
-          {!["home", "reader"].includes(view) && (
-            <div className="selectors">
-              <label>
-                Payment network
-                <select
-                  id="networkSelect"
-                  value={network}
-                  onChange={(e) => choose(e.target.value, true)}
+          {warning && <p role="alert">{warning}</p>}
+          {!mobile && (
+            <div className="pageTitle between">
+              <h1>{dashboard ? "Payment overview" : title}</h1>
+              {view !== "reader" && (
+                <button
+                  className="btn secondary"
+                  id="homeScan"
+                  onClick={() => go("reader")}
                 >
-                  {networks.map(([name]) => (
-                    <option key={name}>{name}</option>
-                  ))}
-                </select>
-              </label>
-              <label>
-                Saved account
-                <select
-                  id="profiles"
-                  disabled={!profiles.length}
-                  value={current?.id || ""}
-                  onChange={(e) => {
-                    setEditing(false);
-                    commit({ ...data, active: e.target.value });
-                  }}
-                >
-                  {profiles.length ? (
-                    profiles.map((p) => (
-                      <option key={p.id} value={p.id}>
-                        {p.name}
-                      </option>
-                    ))
-                  ) : (
-                    <option value="">No accounts</option>
-                  )}
-                </select>
-              </label>
+                  <ScanLine />
+                  Scan QR
+                </button>
+              )}
             </div>
           )}
-          {warning && <p role="alert">{warning}</p>}
-          {view === "home" && (
-            <Home {...{ go, current, network, choose, items }} />
+          {dashboard && <Metrics data={data} />}
+          {mobile && view === "home" && (
+            <WalletHome
+              {...{ current, items, data, choose, network, go, switchAccount }}
+            />
           )}
+          {(view === "settings" || (mobile && view === "history")) && selectors}
           <Accounts
             key={[network, current?.id, editing, revision].join("-")}
             network={network}
@@ -433,9 +377,14 @@ function App() {
           />
           <Generate
             key={[network, current?.id, revision].join("-")}
-            active={view === "generate"}
+            active={generator}
+            mobile={mobile}
+            network={network}
+            selectors={generator ? selectors : null}
             profile={current}
-            setup={() => go("settings")}
+            setup={setup}
+            draft={draft?.network === network ? draft : null}
+            clearDraft={() => setDraft(null)}
             record={(x) =>
               commit({ ...data, history: [x, ...data.history].slice(0, 100) })
             }
@@ -453,17 +402,28 @@ function App() {
               </p>
             </section>
           )}
-          {view === "history" && (
-            <History
-              items={data.history.filter((x) => x.profile === current?.id)}
-            />
-          )}
+
+          {dashboard && <Ledger compact go={go} data={data} />}
+          {view === "history" &&
+            (mobile ? (
+              <>
+                <WalletRows items={items} />
+                <p className="caption">
+                  QR history for the selected account. Payments are not
+                  verified.
+                </p>
+              </>
+            ) : (
+              <Ledger data={data} go={go} />
+            ))}
         </main>
       </div>
-      <nav className="bottom" aria-label="Mobile navigation">
-        <Navigation mobile view={view} go={go} />
-      </nav>
-    </>
+      {mobile && (
+        <nav className="bottom" aria-label="Mobile navigation">
+          <Navigation mobile view={view} go={go} />
+        </nav>
+      )}
+    </div>
   );
 }
 createRoot(document.getElementById("root")).render(<App />);
