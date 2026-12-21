@@ -6,6 +6,7 @@ import {
   Search,
   ArrowRight,
   Inbox,
+  Trash2,
   SlidersHorizontal,
 } from "lucide-react";
 import { networkOf } from "./payment.js";
@@ -31,7 +32,7 @@ export function Metrics({ data }) {
     </div>
   );
 }
-export function Ledger({ data, go, compact = false }) {
+export function Ledger({ data, go, compact = false, onDelete }) {
   const [search, filter] = useState(""),
     [network, setNetwork] = useState("");
   const byId = new Map(data.profiles.map((p) => [p.id, p]));
@@ -84,6 +85,7 @@ export function Ledger({ data, go, compact = false }) {
           </>
         )}
       </div>
+      {!compact && onDelete && <button className="btn secondary" disabled={!rows.length} onClick={() => onDelete(rows)}>Clear matching history</button>}
       <table>
         <thead>
           <tr>
@@ -92,6 +94,7 @@ export function Ledger({ data, go, compact = false }) {
                 <th key={x}>{x}</th>
               ),
             )}
+            {!compact && onDelete && <th>Action</th>}
           </tr>
         </thead>
         <tbody>
@@ -106,6 +109,7 @@ export function Ledger({ data, go, compact = false }) {
                 <td>{x.remarks}</td>
                 <td>{x.bill}</td>
                 <td>{x.amount}</td>
+                {!compact && onDelete && <td><button className="link" aria-label="Delete QR record" onClick={() => onDelete([x])}><Trash2 /></button></td>}
               </tr>
             );
           })}
