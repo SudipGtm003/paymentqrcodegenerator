@@ -187,6 +187,11 @@ function App({ data, commit, status, accountMenu, warning, user }) {
       history: data.history.filter((x) => x.profile !== current.id),
     });
   }
+  function deleteHistory(rows) {
+    if (!rows.length || !confirm("Delete " + rows.length + " QR history record(s)?")) return;
+    const ids = new Set(rows.map((x) => x.bill));
+    return commit({ ...data, history: data.history.filter((x) => !ids.has(x.bill)) });
+  }
   const items = data.history.filter((x) => x.profile === current?.id);
   const title = tabs.find(([key]) => key.toLowerCase() === view)[2];
   const dashboard = !mobile && view === "home";
@@ -416,14 +421,15 @@ function App({ data, commit, status, accountMenu, warning, user }) {
           {view === "history" &&
             (mobile ? (
               <>
-                <WalletRows items={items} />
+                <button className="btn secondary" disabled={!items.length} onClick={() => deleteHistory(items)}>Clear account history</button>
+                <WalletRows items={items} onDelete={(x) => deleteHistory([x])} />
                 <p className="caption">
                   QR history for the selected account. Payments are not
                   verified.
                 </p>
               </>
             ) : (
-              <Ledger data={data} go={go} />
+              <Ledger data={data} go={go} onDelete={deleteHistory} />
             ))}
         </main>
       </div>
