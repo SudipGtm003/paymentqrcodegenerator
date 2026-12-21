@@ -109,13 +109,14 @@ function App({ data, commit, status, accountMenu, warning, user }) {
     commit({ ...data, active: p.id });
   }
   const [open, toggle] = useState(false);
+  const [profileOpen, setProfileOpen] = useState(false);
   useEffect(() => {
     const close = (e) => {
-      if (!e.composedPath().some((el) => el.id === "settingsMenuBtn"))
-        toggle(false);
+      if (!e.composedPath().some((el) => ["settingsMenuBtn", "mobileBrandMenu", "mobileProfileBtn", "settingsMenu"].includes(el.id)))
+        { toggle(false); setProfileOpen(false); }
     };
     const escape = (e) => {
-      if (e.key === "Escape") toggle(false);
+      if (e.key === "Escape") { toggle(false); setProfileOpen(false); }
     };
     document.addEventListener("click", close);
     document.addEventListener("keydown", escape);
@@ -199,6 +200,7 @@ function App({ data, commit, status, accountMenu, warning, user }) {
   useEffect(() => {
     window.scrollTo(0, 0);
     toggle(false);
+    setProfileOpen(false);
     document.title = title + " · Pay Profile";
   }, [view]);
   const install = () => {
@@ -272,20 +274,9 @@ function App({ data, commit, status, accountMenu, warning, user }) {
       <div className="workspace">
         <header>
           {mobile ? (
-            view === "home" ? (
-              <Brand />
-            ) : (
-              <>
-                <button
-                  className="back"
-                  aria-label="Home"
-                  onClick={() => go("home")}
-                >
-                  <ArrowLeft />
-                </button>
-                <h1>{title}</h1>
-              </>
-            )
+            <button id="mobileBrandMenu" className="brand" type="button" aria-label="Pay Profile menu" aria-expanded={open} onClick={() => { setProfileOpen(false); toggle(!open); }} style={{background:"transparent", color:"inherit", padding:0, border:0}}>
+              <span><QrCode size={25} strokeWidth={2.6} /></span> Pay Profile
+            </button>
           ) : (
             <>
               <div className="crumb">
@@ -321,17 +312,18 @@ function App({ data, commit, status, accountMenu, warning, user }) {
                 <span>Light mode</span>
               </span>
             </button>
-            <button
+            {mobile ? <button id="mobileProfileBtn" type="button" aria-label={user ? "Google profile" : "Guest profile"} aria-expanded={profileOpen} onClick={() => { toggle(false); setProfileOpen(!profileOpen); }} style={{display:"flex",alignItems:"center",gap:4,color:"inherit",background:"transparent",border:0,padding:0}}>{user?.photoURL ? <img src={user.photoURL} alt="" referrerPolicy="no-referrer" style={{width:32,height:32,borderRadius:"50%"}} /> : <UserRound size={25} />}<small>{user ? "Google" : "Guest"}</small></button> : <button
               id="settingsMenuBtn"
               aria-label="More options"
               aria-expanded={open}
               onClick={() => toggle(!open)}
             >
               {open ? <X /> : <Menu />}
-            </button>
+            </button>}
+            {profileOpen && mobile && <div id="settingsMenu" className="open">{user?.displayName && <strong>{user.displayName}</strong>}{accountMenu}</div>}
             {open && (
-              <div id="settingsMenu" className="open">
-                {accountMenu}
+              <div id="settingsMenu" className="open" style={mobile ? {position:"fixed",left:12,right:"auto",top:"calc(65px + env(safe-area-inset-top))"} : undefined}>
+                {!mobile && accountMenu}
                 <button onClick={install}>
                   <Download />
                   Install app
