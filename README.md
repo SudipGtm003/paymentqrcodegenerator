@@ -1,47 +1,75 @@
 # Pay Profile
 
-React payment QR generator and merchant QR reader. The app runs locally in the browser. Docker serves the built site through unprivileged Nginx. The About, Services and Contact pages remain static.
+Pay Profile is a modern, responsive digital payment QR generation and management platform designed for individuals and businesses in Nepal. It simplifies payment collection by allowing users to generate customized QR codes with payment amounts and remarks, manage multiple payment accounts, and maintain QR generation history.
 
-## Docker Desktop or Docker Engine with Compose
+The platform offers a native mobile app-style interface and a professional desktop fintech dashboard.
 
-Open a terminal in the project directory containing compose.yaml.
+## Key Features
 
-```sh
-docker compose up --build -d
-docker compose ps
-```
+### Payment QR Generation
+- Fonepay Business QR support
+- NepalPay Business QR support
+- Personal bank account QR support
+- Static and dynamic QR support
+- Custom payment amount and remarks
+- Automatic unique payment reference generation
+- Amount and remarks auto-fill and locking on compatible payment applications
+- QR image download and sharing
 
-Visit http://127.0.0.1:8080 and stop with `docker compose down`. The build runs the payment tests first. The default port is local to this machine.
+### QR Scanner & Decoder
+- Camera-based QR scanning
+- QR image upload and decoding
+- Merchant and payment information extraction
+- Static and dynamic QR recognition
 
-To test from another device on a trusted Wi-Fi network, use PowerShell on the host.
+### Account Management
+- Multiple bank and merchant account management
+- Save, edit and delete payment profiles
+- Quick switching between saved accounts
+- Multiple payment network support
 
-```powershell
-$env:BIND_ADDRESS = "0.0.0.0"
-docker compose up --build -d
-ipconfig
-```
+### Authentication & Data Storage
+- Google Sign-In
+- Persistent Guest Mode
+- Firebase cloud storage
+- Automatic cross-device data synchronization for signed-in users
+- Browser-based local storage for guest users
+- User profile display
 
-Open http://HOST-LAN-IP:8080 using your computer's Wi-Fi IPv4 address. This exposes the site on all host interfaces. Use only sample data over HTTP. For camera access and offline installation on phones, serve the site over trusted HTTPS. The phone only needs a modern browser. Restore local-only binding with `Remove-Item Env:BIND_ADDRESS` and rerun Compose.
+### QR History Management
+- Automatic QR generation history
+- Individual and bulk history deletion
+- Search and network-based filtering
+- Cloud and local history storage
+- Delete confirmation
 
-## Node.js 24
+### UI/UX
+- Dedicated mobile app-style interface
+- Professional desktop fintech dashboard
+- Light and Dark Mode
+- Responsive design
+- Prominent central QR creation button
+- Intuitive navigation
+- Progressive Web App (PWA) support
+- Installable application
 
-```sh
-npm ci
-npm test
-npm start
-```
+## Technology Stack
 
-The preview uses http://127.0.0.1:8080. Restart after editing. For static hosting run `npm run build` and publish the contents of dist/ including the service worker and icons. The source index.html requires the compiled bundle. Do not deploy the source folder directly.
+- React.js
+- JavaScript
+- HTML5 & CSS3
+- Firebase Authentication
+- Cloud Firestore
+- Local Storage
+- Lucide Icons
+- Vercel
 
-## Data and compatibility
+## Developer
 
-Guest mode keeps profiles and up to 100 QR records in plain text on this browser under payProfile.manual.v1. Use a trusted device. Guest data stays separate until you choose Import guest data and confirm the destination. Guest copies remain on the device.
+**Sudip Gautam**
 
-Google sign-in uses a per-tab session. The production origin is https://pay-profile.vercel.app. Online changes sync automatically with the signed-in user's Firestore document at wallets/{uid}. Only Google-authenticated owners can access their own document. Up to 100 profiles and 100 QR entries sync, including bank identifiers, static QR details, amounts and remarks. Never enter PINs, passwords or OTPs. Offline cloud saves require a manual retry. The theme is per device.
+Website: https://sudipgautam.info.np
 
-For your own deployment, replace the public Firebase web configuration in src/Session.jsx, enable Google sign-in, authorize your host in Firebase Authentication and publish firestore.rules to your default Firestore database. Never include service account credentials in the client. Use guest mode for LAN previews.
+## Disclaimer
 
-- Fonepay allows verified manual details or a static QR. NepalPay requires the original static QR. Select the network before importing.
-- Dynamic merchant QRs can be inspected but cannot be saved as templates.
-- Personal Global IME QR auto-fill depends on the receiving app. Sanima shares account details only.
-- Generation and history do not confirm payment. Check the payee, amount and remarks in the payment app.
+Pay Profile is an independent QR generation and management platform. It is not officially affiliated with Fonepay, NepalPay or any banking institution. QR compatibility, amount locking and remarks auto-fill may vary depending on the payment network and banking application. QR generation history does not represent confirmed payment transactions.
