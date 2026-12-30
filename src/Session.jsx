@@ -2,7 +2,7 @@ import { useEffect, useState, useRef } from "react";
 import { initializeApp } from "firebase/app";
 import {
   initializeAuth,
-  browserSessionPersistence,
+  browserLocalPersistence,
   browserPopupRedirectResolver,
   GoogleAuthProvider,
   onAuthStateChanged,
@@ -25,7 +25,7 @@ const app = initializeApp({
   projectId: "pay-profile",
   appId: "1:800873048760:web:c5ae877178751b3eba224d",
 });
-const auth = initializeAuth(app, { persistence: browserSessionPersistence });
+const auth = initializeAuth(app, { persistence: browserLocalPersistence });
 const store = "payProfile.manual.v1";
 const guestMode = "payProfile.guestMode";
 function rememberedGuest() {
