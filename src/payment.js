@@ -4,12 +4,16 @@ function match(s, re, msg) {
   if (!re.test(v)) throw new Error(msg);
   return v;
 }
+// Short Fonepay codes require the original account block for generation.
+const merchantCode = /^[A-Za-z0-9]{6}$/;
+const paymentId = /^\d{16}$/;
 function validateProfile(p) {
   if (p.type === "business") {
     const network = p.network || "Fonepay";
     if (!["Fonepay", "NepalPay"].includes(network))
       throw new Error("Unsupported payment network.");
     const np = network === "NepalPay";
+    const coded = !np && p.source && merchantCode.test(clean(p.merchantId));
     if (np && !p.source)
       throw new Error(
         "NepalPay requires the original static QR; do not invent a merchant ID.",
@@ -24,12 +28,12 @@ function validateProfile(p) {
       ),
       merchantId: match(
         p.merchantId,
-        np ? /^NCHL[A-Za-z0-9]{1,36}$/i : /^\d{16}$/,
+        np ? /^NCHL[A-Za-z0-9]{1,36}$/i : coded ? merchantCode : paymentId,
         "Enter the verified merchant payment identifier.",
       ),
       terminalId: match(
         p.terminalId,
-        np ? /^[\x20-\x7E]{1,25}$/ : /^\d{6,7}$/,
+        np ? /^[\x20-\x7E]{1,25}$/ : coded ? /^\d{5,7}$/ : /^\d{6,7}$/,
         "Enter the verified terminal ID or label.",
       ),
       mcc: match(p.mcc, /^\d{4}$/, "Enter the verified four-digit MCC."),
@@ -132,7 +136,9 @@ function inspectBusiness(raw) {
       if (gui.toLowerCase() === "fonepay.com")
         candidates.push({
           network: "Fonepay",
-          merchantId: field(account, "07"),
+          payment: field(account, "07"),
+          code: field(account, "01"),
+          terminal: field(account, "02"),
         });
       else if (/^NCHL[A-Za-z0-9]+$/i.test(gui))
         candidates.push({ network: "NepalPay", merchantId: gui });
@@ -143,9 +149,21 @@ function inspectBusiness(raw) {
       "Expected exactly one supported Fonepay or NepalPay account block.",
     );
   const extra = parseTLV(field(fields, "62") || "");
+  const account = candidates[0];
+  let merchantId = account.merchantId;
+  if (account.network === "Fonepay") {
+    if (account.payment !== undefined) {
+      merchantId = match(account.payment, paymentId, "Invalid Fonepay payment ID.");
+    } else {
+      merchantId = match(account.code, merchantCode, "Invalid Fonepay merchant code.");
+      if (!account.terminal || account.terminal !== field(extra, "07"))
+        throw new Error("Fonepay terminal IDs do not match.");
+    }
+  }
   const profile = validateProfile({
     type: "business",
-    ...candidates[0],
+    network: account.network,
+    merchantId,
     source: raw,
     name: field(fields, "59"),
     terminalId: field(extra, "07"),
