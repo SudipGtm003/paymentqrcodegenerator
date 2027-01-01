@@ -76,8 +76,8 @@ export default function Scanner({
     reset(text);
     try {
       const result = readerShow(text);
-      if (importing) onRead(text);
       setRows(result);
+      onRead?.(text);
     } catch (e) {
       setMsg(e.message);
     }

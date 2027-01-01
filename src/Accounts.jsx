@@ -21,9 +21,10 @@ export default function Accounts({
   save,
   manage,
   edit,
+  initialProfile,
 }) {
   const personal = network === "Personal";
-  const [draft, setDraft] = useState(edit || {}),
+  const [draft, setDraft] = useState(edit || initialProfile || {}),
     [blocked, setBlocked] = useState(false),
     [confirmed, confirm] = useState(false),
     [message, status] = useState("");
@@ -113,6 +114,9 @@ export default function Accounts({
       <form id="profileForm" onSubmit={submit}>
         {!personal && (
           <>
+            {draft.source && !edit && !blocked && (
+              <p role="status">{network} QR detected. Review the details below before saving.</p>
+            )}
             <strong>Scan original {network} QR</strong>
             <p className="muted">
               {network === "NepalPay"

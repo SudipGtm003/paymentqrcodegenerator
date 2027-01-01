@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { createRoot } from "react-dom/client";
-import { networkOf } from "./payment.js";
+import { decodeBusiness, networkOf } from "./payment.js";
 import Accounts from "./Accounts.jsx";
 import Generate from "./Generate.jsx";
 import Scanner from "./Scanner.jsx";
@@ -151,6 +151,25 @@ function App({ data, commit, status, accountMenu, warning, user }) {
     if (next === "generate" && mobile) bump((n) => n + 1);
     setView(next);
     location.hash = next;
+  }
+  const [scannedProfile, setScannedProfile] = useState(null);
+  // Accounts copies the scan into its draft on mount. Don't reuse it on later mounts.
+  useEffect(() => {
+    if (scannedProfile) setScannedProfile(null);
+  }, [scannedProfile]);
+  function importMerchant(raw) {
+    let profile;
+    try {
+      profile = decodeBusiness(raw).profile;
+    } catch (error) {
+      throw new Error("Read only. " + error.message);
+    }
+    setDraft(null);
+    setEditing(false);
+    select(profile.network);
+    setScannedProfile(profile);
+    bump((v) => v + 1);
+    go("settings");
   }
   function choose(next, stay = false) {
     setDraft(null);
@@ -380,6 +399,7 @@ function App({ data, commit, status, accountMenu, warning, user }) {
             network={network}
             current={current}
             active={view === "settings"}
+            initialProfile={scannedProfile}
             edit={editing ? current : null}
             save={save}
             manage={manage}
@@ -403,9 +423,9 @@ function App({ data, commit, status, accountMenu, warning, user }) {
               <h2>Read a merchant QR</h2>
               <p>
                 Upload a photo, use the camera or paste QR text. Images stay on
-                this device.
+                this device. Static Fonepay and NepalPay merchant QRs fill in a new account for review.
               </p>
-              <Scanner active />
+              <Scanner active onRead={importMerchant} />
               <p className="small">
                 Verify ownership with the bank or payment network.
               </p>
