@@ -1,6 +1,6 @@
 import { ImageUp, Camera } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
-import { readerShow } from "./payment.js";
+import { decodeBusiness, readerShow } from "./payment.js";
 async function scanImage(image, sizes) {
   // The provided reader uses jsQR and retries several image sizes. Bundle it locally.
   const w = image.videoWidth || image.naturalWidth || image.width,
@@ -34,11 +34,12 @@ async function scanImage(image, sizes) {
 export default function Scanner({
   active,
   importing = false,
+  initialRaw = "",
   onRead,
   onReset,
   manual,
 }) {
-  const [raw, setRaw] = useState(""),
+  const [raw, setRaw] = useState(initialRaw),
     [rows, setRows] = useState([]),
     [msg, setMsg] = useState(""),
     [live, setLive] = useState(false);
@@ -72,12 +73,16 @@ export default function Scanner({
     setMsg("");
     onReset?.();
   }
-  function read(text) {
+  function read(text, extract = false) {
     reset(text);
     try {
       const result = readerShow(text);
       setRows(result);
-      onRead?.(text);
+      if (extract) {
+        onRead(decodeBusiness(text).profile);
+      } else {
+        setMsg("QR scanned. Select Extract QR details to fill the form.");
+      }
     } catch (e) {
       setMsg(e.message);
     }
@@ -186,9 +191,10 @@ export default function Scanner({
           type="button"
           id={importing ? "parseQR" : "readerGo"}
           className="btn secondary"
-          onClick={() => read(raw)}
+          disabled={!raw.trim() || live}
+          onClick={() => read(raw, true)}
         >
-          {importing ? "Extract QR details" : "Read text"}
+          Extract QR details
         </button>
         {manual && (
           <button

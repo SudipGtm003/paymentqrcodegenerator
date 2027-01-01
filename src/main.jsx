@@ -157,16 +157,10 @@ function App({ data, commit, status, accountMenu, warning, user }) {
   useEffect(() => {
     if (scannedProfile) setScannedProfile(null);
   }, [scannedProfile]);
-  function importMerchant(raw) {
-    let profile;
-    try {
-      profile = decodeBusiness(raw).profile;
-    } catch (error) {
-      throw new Error("Read only. " + error.message);
-    }
+  function importMerchant(profile) {
     setDraft(null);
     setEditing(false);
-    select(profile.network);
+    select(profile?.network || "Fonepay");
     setScannedProfile(profile);
     bump((v) => v + 1);
     go("settings");
@@ -400,6 +394,7 @@ function App({ data, commit, status, accountMenu, warning, user }) {
             current={current}
             active={view === "settings"}
             initialProfile={scannedProfile}
+            importMerchant={importMerchant}
             edit={editing ? current : null}
             save={save}
             manage={manage}
@@ -423,9 +418,9 @@ function App({ data, commit, status, accountMenu, warning, user }) {
               <h2>Read a merchant QR</h2>
               <p>
                 Upload a photo, use the camera or paste QR text. Images stay on
-                this device. Static Fonepay and NepalPay merchant QRs fill in a new account for review.
+                this device. Select Extract QR details to fill a new account from a static Fonepay or NepalPay QR.
               </p>
-              <Scanner active onRead={importMerchant} />
+              <Scanner active onRead={importMerchant} manual={() => importMerchant(null)} />
               <p className="small">
                 Verify ownership with the bank or payment network.
               </p>

@@ -2,8 +2,6 @@ import { useState } from "react";
 import {
   validateProfile,
   ensureMatchingSource,
-  inspectBusiness,
-  decodeBusiness,
   randomHex,
 } from "./payment.js";
 import Scanner from "./Scanner.jsx";
@@ -22,6 +20,7 @@ export default function Accounts({
   manage,
   edit,
   initialProfile,
+  importMerchant,
 }) {
   const personal = network === "Personal";
   const [draft, setDraft] = useState(edit || initialProfile || {}),
@@ -36,23 +35,13 @@ export default function Accounts({
     confirm(false);
     status(msg);
   }
-  function read(raw) {
-    const data = inspectBusiness(raw);
-    if (data.profile.network !== network)
-      throw Error(
-        "Select " + data.profile.network + " first, then import again.",
-      );
-    try {
-      decodeBusiness(raw);
-    } catch (e) {
-      update(data.profile, true, e.message);
+  function read(profile) {
+    if (profile.network !== network) {
+      if (edit) throw Error("This QR belongs to a different network. Add it as a new account.");
+      importMerchant(profile);
       return;
     }
-    update(
-      data.profile,
-      false,
-      "Check the recipient and identifiers before saving.",
-    );
+    update(profile, false, "Check the recipient and identifiers before saving.");
   }
   function input([key, label, max]) {
     return (
@@ -127,6 +116,7 @@ export default function Accounts({
             <Scanner
               active={active}
               importing
+              initialRaw={initialProfile?.source}
               onReset={() => update({}, true)}
               onRead={read}
               manual={network === "Fonepay" ? () => update({}) : null}
